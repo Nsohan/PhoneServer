@@ -389,22 +389,32 @@
     setupVerticalSliders();
 
     // 5. Music Player Logic (Tasker Media Control Integration)
-    const qsMediaButtons = drawer.querySelectorAll(".qs-media-controls .media_button");
+    const qsMediaButtons = drawer.querySelectorAll(
+      ".qs-media-controls .media_button",
+    );
     qsMediaButtons.forEach((btn) => {
       btn.addEventListener("click", async (e) => {
         e.stopPropagation();
         const command = btn.getAttribute("command");
         if (command) {
           try {
-            const fetchFn = typeof window.fetchGetText === "function"
-              ? window.fetchGetText
-              : async (url) => { const r = await fetch(url); return await r.text(); };
-            const apiUrl = typeof window.getApiUrl === "function"
-              ? window.getApiUrl(`/mediacontrol?command=${command}`)
-              : `/mediacontrol?command=${command}`;
+            const fetchFn =
+              typeof window.fetchGetText === "function"
+                ? window.fetchGetText
+                : async (url) => {
+                    const r = await fetch(url);
+                    return await r.text();
+                  };
+            const apiUrl =
+              typeof window.getApiUrl === "function"
+                ? window.getApiUrl(`/mediacontrol?command=${command}`)
+                : `/mediacontrol?command=${command}`;
             await fetchFn(apiUrl);
           } catch (err) {
-            console.error(`Error sending media control command "${command}":`, err);
+            console.error(
+              `Error sending media control command "${command}":`,
+              err,
+            );
           }
         }
       });
@@ -528,7 +538,10 @@
       .map((notif, index) => {
         const sender = notif.sender || notif.appName || notif.app || "System";
         let time = notif.time || notif.timestamp || "Just now";
-        if (typeof time === "string" && (time.startsWith("%") || !time.trim())) {
+        if (
+          typeof time === "string" &&
+          (time.startsWith("%") || !time.trim())
+        ) {
           time = "Just now";
         }
         const title = notif.title || "Notification";
@@ -551,7 +564,11 @@
         }
 
         let iconMarkup = iconSvg;
-        if (notif.icon && typeof notif.icon === "string" && notif.icon.trim() !== "") {
+        if (
+          notif.icon &&
+          typeof notif.icon === "string" &&
+          notif.icon.trim() !== ""
+        ) {
           const iconFileName = notif.icon.split("/").pop();
           const iconSrc = `components/notification-panel/notificationIcon/${iconFileName}`;
           iconMarkup = `
@@ -595,7 +612,7 @@
       if (typeof window.getNotify === "function") {
         window.getNotify("all");
       }
-    }, 5000);
+    }, 3000);
   }
 
   function stopNotificationPolling() {
@@ -621,7 +638,7 @@
 
       const timeoutId = setTimeout(() => {
         controller.abort();
-      }, 4500);
+      }, 2500);
 
       const response = await fetch(url, { signal });
       clearTimeout(timeoutId);
