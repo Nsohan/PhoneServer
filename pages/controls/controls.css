@@ -1,0 +1,215 @@
+/* Container Layout override for Controls page matching Dashboard & Tools padding */
+.swiper-slide[data-page="controls"] {
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.swiper-slide[data-page="controls"] .BottomApp {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 0px 16 0px;
+  box-sizing: border-box;
+}
+
+.controls-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: white;
+}
+
+#taskervariable {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  width: 100%;
+}
+
+#phoneModel {
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  color: #ffffff;
+  letter-spacing: -0.2px;
+}
+
+.app-status-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+#current_app {
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.95);
+  word-break: break-word;
+}
+
+.kill-btn {
+  width: 100%;
+  max-width: 180px;
+  margin: 0 auto;
+}
+
+/* Custom styled dropdown to match card theme */
+.options {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 8px 14px;
+  border-radius: 14px;
+  height: 42px;
+  width: 100%;
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.options:hover {
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Action Buttons 2-Column Grid */
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+  gap: 10px;
+}
+
+/* Glassmorphic buttons for controls page */
+.swiper-slide[data-page="controls"] .btn {
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.697);
+  border-radius: 12px;
+  height: 42px;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.swiper-slide[data-page="controls"] .btn:hover {
+  background: rgba(255, 255, 255, 0.32);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: translateY(-1px);
+}
+
+.swiper-slide[data-page="controls"] .btn:active {
+  transform: translateY(0);
+}
+
+/* Media & Volume Cards styling */
+#media,
+#volume {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#media_control,
+#volume_control {
+  background-color: rgba(255, 255, 255, 0.676);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 14px 16px;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  width: 100%;
+  text-align: center;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #1e293b;
+  text-transform: uppercase;
+}
+
+#current_song {
+  font-style: italic;
+  color: #475569;
+  font-size: 13px;
+}
+
+.media-buttons-row,
+.volume_control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 2px;
+}
+
+.media_button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.media_button img {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.2s ease;
+}
+
+.media_button:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.media_button:hover img {
+  transform: scale(1.1);
+}
+
+.media_button:active img {
+  transform: scale(0.95);
+}
+
+#media_volume {
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 32px;
+  text-align: center;
+  color: #0f172a;
+}

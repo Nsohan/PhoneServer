@@ -1,0 +1,57 @@
+<div class="BottomApp">
+  <div class="grid grid-cols-2 gap-3">
+    <div id="write">
+      <textarea id="text" placeholder="Write some ✍️text on the phone" name="message" rows="3" cols="19"
+        class="rounded"></textarea>
+    </div>
+    <div id="SayWrite">
+      <textarea id="saytext" placeholder="Write text to say 🔊 on phone" name="message" rows="3" cols="19"
+        class="rounded"></textarea>
+    </div>
+    <div id="ClipWrite">
+      <textarea id="ClipText" placeholder="Get/Set📋 Clip on phone" name="message" rows="3" cols="19"
+        class="rounded"></textarea>
+    </div>
+    <div id="run">
+      <textarea class="rounded" id="runtext" placeholder="Write AutoVoice ⚙ Command" name="message"
+        rows="3" cols="19"></textarea>
+    </div>
+  </div>
+  <div class="secondOptions">
+    <div id="sendfile" class="sendfile">
+      <div id="drop-zone" class="drop-zone">
+        <p>Drag & Drop files here or</p>
+        <input type="file" id="file_open" multiple onchange="updateFileLabel()" />
+        <label for="file_open" class="file-upload">Choose Files</label>
+        <button onclick="uploadFiles()" class="btn">Send</button>
+        <div id="uploadStatus" class="mb-5"></div>
+        <div id="progress-bar-container">
+          <div id="progress-bar"></div>
+          <div id="progress-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ThirdOptions">
+    <progress-bar-component id="fileReqComponent" label="File Request" onclick="receiveFiles()"></progress-bar-component>
+    <a id="downloadLink" style="display: none" download>Download File</a>
+  </div>
+  <div class="app-grid">
+    <div class="app-icon" onclick="logOut()">
+      <img src="images/logout.png" alt="Lock" />
+      <p>Lock</p>
+    </div>
+    <div class="app-icon">
+      <img src="images/app.png" alt="App 2" />
+      <p>Test App</p>
+    </div>
+    <div class="app-icon">
+      <img src="images/app.png" alt="All Apps" />
+      <p>All Apps</p>
+    </div>
+    <div class="app-icon">
+      <img src="images/file_manager.png" alt="App 4" onclick="fileManagerV2()" />
+      <p>Files V2</p>
+    </div>
+  </div>
+</div>

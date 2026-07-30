@@ -1,0 +1,105 @@
+<!-- Header with Two Control Buttons -->
+<div
+  style="display: flex; justify-content: space-between; align-items: center; padding: 8px; margin-bottom: 8px; gap: 8px; width: 100%;">
+  <h4 style="color: white; text-align: center; flex: 1; margin: 0;">Screen Activity Monitor</h4>
+
+  <!-- Button 1: On/Off Toggle -->
+  <button id="screenVisualizationToggle" class="control-btn" title="Enable/Disable screen visualization"
+    style="
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.3s ease;
+    ">
+    <span id="vizStatusIcon">⭕</span>
+    <span id="vizStatusLabel">OFF</span>
+  </button>
+
+  <!-- Button 2: Text/Image Format Toggle -->
+  <button id="screenFormatToggle" class="control-btn" title="Toggle between text and image view" style="
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.3s ease;
+    ">
+    <span id="formatIcon">📊</span>
+    <span id="formatLabel">Text</span>
+  </button>
+</div>
+
+<!-- Screen Activity Container (Text View) -->
+<div id="screenActivityContainer" class="screen-activity-container" style="display: none;">
+  <!-- Current App Display -->
+  <div class="current-app-display">
+    <div class="app-icon-large">📱</div>
+    <div class="app-info">
+      <div class="app-name" id="currentAppName">Waiting for activity...</div>
+      <div class="app-package" id="currentPackage">-</div>
+    </div>
+  </div>
+
+  <!-- Action Type Display -->
+  <div class="action-display">
+    <div class="action-icon" id="actionIcon">👆</div>
+    <div class="action-text" id="actionText">No action detected</div>
+  </div>
+
+  <!-- Screen Content Preview -->
+  <div class="screen-content">
+    <div class="content-header">
+      <span>📄 Visible Screen Text</span>
+      <span class="text-count" id="textCount">0 items</span>
+    </div>
+    <div class="content-list" id="screenTextList">
+      <p class="no-data">No text captured yet</p>
+    </div>
+  </div>
+
+  <!-- Activity Timeline -->
+  <div class="activity-timeline">
+    <div class="timeline-header">
+      <span>⏱️ Recent Actions</span>
+      <button onclick="clearTimeline()" class="clear-btn">Clear</button>
+    </div>
+    <div class="timeline-list" id="timelineList">
+      <p class="no-data">No activities recorded</p>
+    </div>
+  </div>
+
+  <!-- Stats Display -->
+  <div class="stats-display">
+    <div class="stat-item">
+      <div class="stat-value" id="totalActions">0</div>
+      <div class="stat-label">Total Actions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="lastUpdate">-</div>
+      <div class="stat-label">Last Update</div>
+    </div>
+  </div>
+</div>
+
+<!-- Screenshot Container (Image View) -->
+<div id="screenshotContainer" class="screenshot-container" style="display: none;">
+  <div class="screenshot-wrapper">
+    <img id="screenshotImage" src="" alt="Phone Screenshot" class="screenshot-image" />
+    <div id="screenshotLoading" class="screenshot-loading" style="display: none;">
+      <div class="spinner"></div>
+      <p>Loading screenshot...</p>
+    </div>
+  </div>
+</div>

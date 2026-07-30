@@ -1,0 +1,227 @@
+/* Gallery Modal styles */
+#galleryModal.modal {
+  display: none;
+  position: absolute;
+  z-index: 1001;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+#galleryModal .modal-content {
+  border-radius: 30px;
+  background-color: #ffffff;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Samsung/Android-style Header Search Bar */
+.gallery-header {
+  padding: 12px 14px 10px 14px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f3f4f6;
+  z-index: 10;
+}
+
+.gallery-search-container {
+  display: flex;
+  align-items: center;
+  background-color: #f1f5f9;
+  border-radius: 20px;
+  padding: 6px 12px;
+  gap: 8px;
+}
+
+.gallery-search-container .search-icon {
+  display: flex;
+  align-items: center;
+  color: #64748b;
+}
+
+.gallery-search-container input {
+  border: none;
+  background: none;
+  font-size: 13px;
+  color: #1e293b;
+  flex-grow: 1;
+  outline: none;
+  font-family: inherit;
+  width: 50px;
+}
+
+.gallery-header-btn {
+  background: none;
+  border: none;
+  color: #475569;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.gallery-header-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #0f172a;
+}
+
+.gallery-header-btn.back-btn {
+  color: #334155;
+  padding: 4px 6px 4px 2px;
+}
+
+.gallery-header-btn.back-btn:hover {
+  background-color: transparent;
+  color: #000;
+}
+
+.gallery-header-btn svg {
+  stroke: currentColor;
+}
+
+/* Breadcrumbs bar when navigating nested folders */
+.gallery-breadcrumbs {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+  padding: 8px 16px;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Gallery Grid and Card styles */
+.gallery-grid {
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  overflow-y: auto;
+  flex-grow: 1;
+  color: #000;
+}
+
+.gallery-card {
+  position: relative;
+  background: #f8fafc;
+  border-radius: 16px;
+  overflow: hidden;
+  display: block;
+  cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  height: 0;
+  padding-top: 100%; /* Square aspect ratio via padding trick - works in older WebViews unlike aspect-ratio */
+}
+
+.gallery-card:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 10px 20px rgba(0, 122, 255, 0.15);
+}
+
+/* Folder Specific Styling - now shows a real photo thumbnail as background */
+.gallery-card.folder-card {
+  background: #e2e8f0; /* neutral placeholder shown until the thumbnail image loads */
+}
+
+/* Back navigation card inside folders - keeps the old icon style, no photo */
+.gallery-card.folder-card.back-card {
+  background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.gallery-card.folder-card.back-card::before {
+  content: "⬅️";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  z-index: 2;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* Image Card Styling */
+.gallery-card.image-card {
+  background: #f1f5f9;
+}
+
+.gallery-card img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Modern bottom label overlay matching phone screenshots */
+.gallery-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.25) 70%,
+    transparent 100%
+  );
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 3;
+}
+
+.gallery-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.gallery-card-count {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.gallery-card.downloading {
+  pointer-events: none;
+}

@@ -1,0 +1,146 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+textarea {
+  font-size: 16px;
+  border: none;
+  background-color: #ffffffad;
+  padding: 5px;
+  height: 130px;
+  width: 100%;
+}
+
+textarea::placeholder {
+  font-size: 16px;
+}
+
+.rounded {
+  border-radius: 0.8rem;
+}
+
+.secondOptions {
+  margin-top: 5px;
+  margin-bottom: 10px;
+  background-color: rgba(255, 255, 255, 0.226);
+  border-radius: 15px;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  width: 100%;
+}
+
+.drop-zone {
+  border: 2px dashed #ffffff;
+  border-radius: 10px;
+  padding: 5px;
+  text-align: center;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.drop-zone.dragover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #ff4500;
+}
+
+.drop-zone p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.ThirdOptions {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 10px;
+  padding: 5px;
+  min-height: 4rem;
+  border: 1px solid #ffffff;
+  background-color: rgba(255, 255, 255, 0.226);
+  border-radius: 15px;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  width: 100%;
+}
+
+#file_open {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.fileReq {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+  padding: 5px;
+}
+
+#progress-bar-container {
+  margin: 5px 0px;
+  display: none;
+  position: relative;
+  height: 20px;
+  width: 100%;
+  margin-bottom: 10px;
+  border: solid 2px #ff4500;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0;
+  background-color: #ff4500;
+  transition: width 0.3s ease;
+}
+
+#progress-text {
+  position: absolute;
+  font-size: 12px;
+  width: 100%;
+  text-align: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+}
+
+.btn {
+  text-align: center;
+  height: 30px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: none;
+  background-color: #ffffff75;
+  cursor: pointer;
+  color: #000;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: #ffffffda;
+}
+
+.file-upload {
+  border-radius: 7px;
+  border: 1px solid #ffffff;
+  display: inline-block;
+  margin: 10px 0;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+

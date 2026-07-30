@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GT</title>
+    <link rel="stylesheet" href="css/LockscreenStyle.css" />
+    <link rel="stylesheet" href="components/progressbar/progressbar.css" />
+  </head>
+  <body>
+    <!-- SVG Liquid Filters for Water Drop Metaball Physics -->
+    <svg style="position: absolute; width: 0; height: 0; pointer-events: none; opacity: 0;" aria-hidden="true">
+      <defs>
+        <filter id="liquid-goo">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+          <feColorMatrix
+            in="blur"
+            mode="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8"
+            result="goo"
+          />
+          <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div id="phone-container">
+      <div class="phone-speaker"></div>
+      <div class="phone-button power"></div>
+      <div class="phone-button vol-up"></div>
+      <div class="phone-button vol-down"></div>
+
+      <div class="phone-bezel">
+        <div id="phone-frame">
+          <div id="phone-screen">
+            <div id="phone-notch"></div>
+
+          <div class="lockIcon">
+            <img class="imgLock" src="images/lock.png" alt="lock" />
+          </div>
+
+          <div id="clock" class="clock">
+            <div class="time"></div>
+            <div class="date"></div>
+          </div>
+
+          <div id="lockScreenFunction" class="lockScreenFunction mt-10">
+            <div class="Firstoptions">
+              <div id="ClipWrite">
+                <textarea
+                  id="ClipText"
+                  placeholder="Send and Receive Text"
+                  name="ClipText"
+                  rows="3"
+                  cols="19"
+                  class="LockClipBoard"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="secondOptions">
+              <div id="sendfile" class="sendfile">
+                <div id="drop-zone" class="drop-zone">
+                  <p>Drag & Drop files here or</p>
+                  <input
+                    type="file"
+                    id="file_open"
+                    multiple
+                    onchange="updateFileLabel()"
+                  />
+                  <label for="file_open" class="file-upload"
+                    >Choose Files</label
+                  >
+                  <button onclick="uploadFiles()" class="btn">Send</button>
+
+                  <div id="uploadStatus" class="mb-5"></div>
+                  <div id="progress-bar-container">
+                    <div id="progress-bar"></div>
+                    <div id="progress-text"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ThirdOptions">
+              <progress-bar-component id="fileReqComponent" label="File Request" onclick="receiveFiles()"></progress-bar-component>
+              <a id="downloadLink" style="display: none" download
+                >Download File</a
+              >
+            </div>
+          </div>
+
+          <div id="loginBtn" class="mb login-Btn">
+            <img
+              class="fp"
+              src="images/fp.png"
+              alt=""
+              onclick="toggleLogin()"
+            />
+            <p class="text-white text-center text-sm">Unlock for full access</p>
+          </div>
+
+          <div id="loginContainer" class="loginContainer_mb hidden">
+            <div class="login-heading">
+              <h2>Enter Passcode</h2>
+            </div>
+
+            <div class="passcode-dots">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+
+            <div class="numpad">
+              <div class="numpad-row">
+                <button
+                  type="button"
+                  class="numpad-btn"
+                  onclick="appendNumber(1)"
+                >
+                  1
+                </button>
+                <button
+                  type="button"
+                  class="numpad-btn"
+                  onclick="appendNumber(2)"
+                >
+                  2
+                </button>
+                <button
+                  type="button"
+                  class="numpad-btn"
+                  onclick="appendNumber(3)"
+                >
+                  3
+                </button>
+              </div>
+              <div class="numpad-row">
+                <button
+                  type="button"
+                  class="numpad-btn"
+                  onclick="appendNumber(4)"
+                >
+                  4
+                </button>
+                <button
+                  type="button"
+                  class="numpad-btn"
+                  onclick="appendNumber(5)"
+                >
+                  5
+                </button>
+                <button
+                  type="button"
+                  class="numpad-btn"
+                  onclick="appendNumber(6)"
+                >
+                  6
+                </button>
+              </div>
+
+              <div class="numpad-row">
+                <button
+                  type="button"
+                  class="numpad-btn"
+                  onclick="appendNumber(7)"
+                >
+                  7
+                </button>
+                <button
+                  type="button"
+                  class="numpad-btn"
+                  onclick="appendNumber(8)"
+                >
+                  8
+                </button>
+                <button
+                  type="button"
+                  class="numpad-btn"
+                  onclick="appendNumber(9)"
+                >
+                  9
+                </button>
+              </div>
+
+              <div class="numpad-row">
+                <button
+                  type="button"
+                  class="function-btn"
+                  onclick="toggleLogin()"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  class="numpad-btn"
+                  onclick="appendNumber(0)"
+                >
+                  0
+                </button>
+                <button
+                  type="button"
+                  class="function-btn"
+                  onclick="clearInput()"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="components/progressbar/progressbar.js"></script>
+    <script src="js/LockscreenScript.js"></script>
+  </body>
+</html>

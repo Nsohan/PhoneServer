@@ -1,0 +1,839 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f0f0f0;
+  font-family: Arial, sans-serif;
+  background-image: url("../images/wall.jpg");
+  background-size: cover;
+  background-position: center;
+  backdrop-filter: blur(50px);
+}
+
+#phone-container {
+  width: 410px;
+  height: 840px;
+  background: #111118;
+  border-radius: 55px;
+  padding: 13px;
+  position: relative;
+  box-shadow: 
+    0 30px 100px rgba(0, 0, 0, 0.8),
+    inset 0 2px 4px rgba(255, 255, 255, 0.1),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+  border: 4px solid #27272a;
+  user-select: none;
+  z-index: 5;
+}
+
+/* Phone physical speakers / buttons */
+.phone-speaker {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: #27272a;
+  border-radius: 4px;
+  z-index: 100;
+}
+
+.phone-button {
+  position: absolute;
+  background: #1e1e24;
+  border-radius: 3px;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.phone-button.power {
+  top: 200px;
+  right: -6px;
+  width: 6px;
+  height: 80px;
+  border-left: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.phone-button.vol-up {
+  top: 170px;
+  left: -6px;
+  width: 6px;
+  height: 50px;
+  border-right: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.phone-button.vol-down {
+  top: 235px;
+  left: -6px;
+  width: 6px;
+  height: 50px;
+  border-right: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+/* Screen bezel (curved screen border) */
+.phone-bezel {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  border-radius: 44px;
+  overflow: hidden;
+  padding: 4px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9);
+}
+
+#phone-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+  background-image: url("../images/wall.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+#phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  overflow-y: auto;
+  padding: 40px 15px 15px;
+  position: relative;
+  color: #000;
+  backdrop-filter: blur(2px);
+}
+
+.lockIcon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imgLock {
+  height: 30px;
+  width: 30px;
+}
+
+#phone-notch {
+  width: 22px;
+  height: 22px;
+  background-color: #000;
+  position: absolute;
+  top: 2%;
+  left: 4%;
+  border-radius: 50px;
+}
+
+.login-Btn {
+  position: absolute;
+  bottom: 6%;
+  left: 0;
+  right: 0;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.fp {
+  cursor: pointer;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 10px;
+  background-size: cover;
+  background-position: center;
+}
+
+.Unlock {
+  padding: 10px;
+  cursor: pointer;
+  border: 1px solid #ffffff;
+  background-color: rgba(255, 255, 255, 0.226);
+  border-radius: 15px;
+  font-size: medium;
+  font-weight: bold;
+  color: white;
+  margin-top: 10px;
+}
+
+.Unlock:hover {
+  border: 1px solid #afffba;
+  background-color: #dadada6b;
+  transition: 200ms;
+}
+
+#loginContainer {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+#loginContainer.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.loginContainer_mb {
+  max-width: 300px;
+  margin: 50px auto;
+  padding: 10px;
+}
+
+.login-heading {
+  margin-bottom: 20px;
+}
+
+.login-heading h2 {
+  color: white;
+  font-size: 24px;
+}
+
+.passcode-dots {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px rgba(255, 255, 255, 0.596) solid;
+  margin: 0 5px;
+}
+
+.dot.filled {
+  background-color: white;
+}
+
+.numpad {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.numpad-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.numpad-btn {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 600;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.5),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.3),
+    0 6px 18px rgba(0, 0, 0, 0.3);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.numpad-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.7),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.35),
+    0 8px 22px rgba(0, 0, 0, 0.4);
+}
+
+.function-btn {
+  font-size: 16px;
+  font-weight: 600;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s;
+}
+
+.hidden {
+  display: none;
+}
+
+.text-white {
+  color: #fff;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-sm {
+  font-size: small;
+}
+
+.mb {
+  margin-bottom: 10px;
+}
+
+.clock {
+  width: 300px;
+  padding: 20px;
+  color: #fff;
+  border-radius: 20px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.time {
+  font-size: 60px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.date {
+  font-size: 18px;
+}
+
+.login-heading {
+  width: 100%;
+  position: relative;
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.back-btn {
+  cursor: pointer;
+  width: 15%;
+  position: absolute;
+  left: 0;
+}
+
+#login {
+  margin: 0 auto;
+}
+
+.LockClipBoard {
+  margin-bottom: 10px;
+  padding: 5px;
+  border: 1px solid #ffffff;
+  background-color: rgba(255, 255, 255, 0.226);
+  border-radius: 15px;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  width: 100%;
+}
+
+.LockClipBoard {
+  height: 5rem;
+  font-size: 18px;
+}
+
+/* Change placeholder text color to white */
+#ClipText::placeholder {
+  color: white;
+}
+
+.secondOptions {
+  margin-bottom: 10px;
+  background-color: rgba(255, 255, 255, 0.226);
+  border-radius: 15px;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  width: 100%;
+}
+
+.drop-zone {
+  border: 2px dashed #ffffff;
+  border-radius: 10px;
+  padding: 5px;
+  text-align: center;
+  color: white;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+
+.drop-zone.dragover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #ff4500;
+}
+
+.drop-zone p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.ThirdOptions {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  /* Stack elements vertically */
+  justify-content: center;
+  /* Center elements vertically */
+  align-items: center;
+  /* Center elements horizontally */
+  margin-bottom: 10px;
+  padding: 5px;
+  min-height: 4rem;
+  border: 1px solid #ffffff;
+  background-color: rgba(255, 255, 255, 0.226);
+  border-radius: 15px;
+  font-size: 16px;
+  color: rgb(255, 255, 255);
+  width: 100%;
+}
+
+/* Hide the default file input */
+#file_open {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.fileReq {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  /* Stack elements vertically */
+  justify-content: center;
+  /* Center elements vertically */
+  align-items: center;
+  /* Center elements horizontally */
+  width: 100%;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+  padding: 5px;
+}
+
+.btn {
+  text-align: center;
+  height: 30px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: none;
+  background-color: #ffffff75;
+  cursor: pointer;
+  color: #000;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: #ffffffda;
+}
+
+.file-upload {
+  border-radius: 7px;
+  border: 1px solid #ffffff;
+  display: inline-block;
+  margin: 10px 0;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.flex {
+  display: flex;
+}
+
+.space-x-3 > :not([hidden]) ~ :not([hidden]) {
+  margin-right: 0.5rem;
+}
+
+.mt-2 {
+  margin-top: 10px;
+}
+
+.mt-10 {
+  margin-top: 50px;
+}
+
+.mb-5 {
+  margin-bottom: 5px;
+}
+
+#progress-bar-container {
+  display: none;
+  position: relative;
+  height: 20px;
+  width: 100%;
+  margin-bottom: 10px;
+  border: solid 2px #ff4500;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0;
+  background-color: #ff4500;
+  transition: width 0.3s ease;
+}
+
+#progress-text {
+  position: absolute;
+  font-size: 12px;
+  width: 100%;
+  text-align: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  /* Width of the scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background-color: #ebebeb;
+  border-radius: 10px;
+  height: 90%;
+  /* Adjust this percentage to change the height */
+  margin-top: 5px;
+  /* Adjust these to position the scrollbar */
+  margin-bottom: 5px;
+  margin-right: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #6d6d6d;
+  /* Adjust this percentage to change the height of the scrollbar thumb */
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.shake {
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* ========================================================
+   WATER BALLOON X-Y SQUEEZE & LIQUID RIPPLE PHYSICS STYLES
+   ======================================================== */
+
+/* Water Balloon Squeeze Physics on Tap (Deforms along X & Y axes) */
+.numpad-btn.liquid-press-bounce,
+.function-btn.liquid-press-bounce {
+  animation: waterBalloonSquish 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes waterBalloonSquish {
+  0% {
+    transform: scale(1, 1);
+  }
+  20% {
+    /* Gentle impact compress: Subtle Y squish (-8%), subtle X bulge (+8%) */
+    transform: scaleX(1.08) scaleY(0.92);
+  }
+  42% {
+    /* Subtle elastic rebound */
+    transform: scaleX(0.94) scaleY(1.06);
+  }
+  65% {
+    /* Slight wobble */
+    transform: scaleX(1.03) scaleY(0.97);
+  }
+  82% {
+    /* Gentle settlement */
+    transform: scaleX(0.99) scaleY(1.01);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+/* Liquid Ripple Container with SVG Surface Tension Filter */
+.liquid-ripple-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  filter: url("#liquid-goo");
+}
+
+/* Subtle Translucent Expanding Water Wave (Numbers stay 100% visible) */
+.liquid-drop-main {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.15) 45%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  box-shadow:
+    inset 0 0 8px rgba(255, 255, 255, 0.4),
+    0 0 12px rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: liquidDropExpand 0.5s cubic-bezier(0.1, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes liquidDropExpand {
+  0% {
+    width: 0px;
+    height: 0px;
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  60% {
+    opacity: 0.7;
+    width: 120px;
+    height: 120px;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    width: 160px;
+    height: 160px;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints & Phone Device Support
+   ========================================================================== */
+
+/* Prevent page Y-axis scrolling on all mobile / small viewports */
+@media (max-width: 600px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden !important;
+    padding: 6px 4px;
+  }
+}
+
+/* Short vertical viewports (Desktop / Laptop with smaller height) */
+@media (max-height: 870px) and (min-width: 481px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    padding: 12px 10px;
+  }
+  #phone-container {
+    height: calc(100dvh - 24px);
+    max-height: 840px;
+    width: calc((100dvh - 24px) * (410 / 840));
+    max-width: 410px;
+  }
+}
+
+/* Medium phone devices & small tablets (max-width: 480px) */
+@media (max-width: 480px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden !important;
+    padding: 8px 4px;
+  }
+
+  #phone-container {
+    height: min(760px, calc(100dvh - 16px));
+    width: min(370px, calc((100dvh - 16px) * (370 / 760)));
+    max-width: calc(100vw - 8px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 44px;
+    padding: 10px;
+    border-width: 3px;
+  }
+
+  .phone-bezel {
+    border-radius: 36px;
+  }
+
+  #phone-screen, #phone-frame {
+    border-radius: 32px;
+  }
+
+  .clock {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .time {
+    font-size: 48px;
+  }
+
+  .numpad-btn, .function-btn {
+    width: 68px;
+    height: 68px;
+    font-size: 26px;
+  }
+}
+
+/* Small phone devices (under 390 screen width: max-width: 390px) */
+@media (max-width: 390px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden !important;
+    padding: 6px 4px;
+  }
+
+  #phone-container {
+    height: min(685px, calc(100dvh - 12px));
+    width: min(335px, calc((100dvh - 12px) * (335 / 685)));
+    max-width: calc(100vw - 8px);
+    max-height: calc(100dvh - 12px);
+    border-radius: 40px;
+    padding: 8px;
+    border-width: 3px;
+  }
+
+  .phone-bezel {
+    border-radius: 34px;
+    padding: 3px;
+  }
+
+  #phone-screen, #phone-frame {
+    border-radius: 30px;
+  }
+
+  .clock {
+    width: 100%;
+    padding: 4px;
+  }
+
+  .time {
+    font-size: 40px;
+  }
+
+  .date {
+    font-size: 14px;
+  }
+
+  .numpad {
+    gap: 10px;
+  }
+
+  .numpad-row {
+    gap: 6px;
+  }
+
+  .numpad-btn, .function-btn {
+    width: 58px;
+    height: 58px;
+    font-size: 22px;
+  }
+
+  .loginContainer_mb {
+    max-width: 250px;
+    margin: 15px auto;
+  }
+}
+
+/* Ultra small devices (under 340 screen width) */
+@media (max-width: 340px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden !important;
+    padding: 4px 2px;
+  }
+
+  #phone-container {
+    height: min(600px, calc(100dvh - 8px));
+    width: min(295px, calc((100dvh - 8px) * (295 / 600)));
+    max-width: calc(100vw - 4px);
+    max-height: calc(100dvh - 8px);
+    border-radius: 34px;
+    padding: 5px;
+    border-width: 2px;
+  }
+
+  .phone-bezel {
+    border-radius: 28px;
+    padding: 2px;
+  }
+
+  #phone-screen, #phone-frame {
+    border-radius: 24px;
+  }
+
+  .time {
+    font-size: 34px;
+  }
+
+  .numpad-btn, .function-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+}
+
+

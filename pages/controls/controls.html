@@ -1,0 +1,60 @@
+<div class="BottomApp">
+  <div class="controls-container">
+    <div id="taskervariable">
+      <div id="phoneModel">Device Status</div>
+      <div class="app-status-row">
+        <div id="current_app">Current opened App: None</div>
+        <button type="button" class="btn kill-btn" onclick="killApp()">Kill App</button>
+      </div>
+    </div>
+    <select id="tasks" class="options" onchange="sendSelectedTask()">
+      <option value="">--Choose Task to run--</option>
+    </select>
+  </div>
+
+  <div class="action-grid">
+    <button type="button" class="btn action-btn" onclick="sayHello()">Hello to Phone</button>
+    <button type="button" class="btn action-btn" onclick="shutUp()">Shut up</button>
+    <button type="button" class="btn action-btn" onclick="lock()">Lock</button>
+    <button type="button" class="btn action-btn" onclick="unlock()">Unlock</button>
+  </div>
+
+  <div id="media">
+    <div id="media_control">
+      <div class="card-title">Music</div>
+      <div id="current_song">Now playing: Your favorite song</div>
+      <div class="media-buttons-row">
+        <button command="previous" class="media_button" title="Previous">
+          <img src="images/previous.png" alt="Previous">
+        </button>
+        <button command="play_pause" class="media_button" title="Play/Pause">
+          <img src="images/play.png" alt="Play/Pause">
+        </button>
+        <button command="stop" class="media_button" title="Stop">
+          <img src="images/stop.png" alt="Stop">
+        </button>
+        <button command="next" class="media_button" title="Next">
+          <img src="images/next.png" alt="Next">
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="volume">
+    <div id="volume_control">
+      <div class="card-title">Volume</div>
+      <div class="volume_control">
+        <button command="volume_up" class="media_button" title="Volume Up">
+          <img src="images/volume_up.png" alt="Volume Up">
+        </button>
+        <span id="media_volume">--</span>
+        <button command="volume_down" class="media_button" title="Volume Down">
+          <img src="images/volume_down.png" alt="Volume Down">
+        </button>
+        <button command="mute" class="media_button" title="Mute">
+          <img src="images/mute.png" alt="Mute">
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

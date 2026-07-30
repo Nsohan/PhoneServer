@@ -1,0 +1,90 @@
+<div id="imagePreviewModal" class="image-preview-modal" style="display: none;">
+  <!-- Header Bar -->
+  <div class="preview-header">
+    <button class="header-icon-btn back-btn" onclick="closeImagePreview()" title="Back">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+    </button>
+    <div id="previewFilename" class="preview-filename"></div>
+    <div class="header-actions">
+      <button class="header-icon-btn rotate-btn" onclick="rotateImage()" title="Rotate">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </button>
+      <button class="header-icon-btn info-btn" onclick="toggleDetailsSheet()" title="Details">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+      </button>
+      <button class="header-icon-btn menu-btn" onclick="toggleMoreMenu()" title="More">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="1"></circle>
+          <circle cx="12" cy="5" r="1"></circle>
+          <circle cx="12" cy="19" r="1"></circle>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Image Content Wrapper -->
+  <div class="preview-image-container">
+    <img id="previewImage" class="preview-image" src="" alt="Image Preview" />
+  </div>
+
+  <!-- Bottom Option Bar -->
+  <div class="preview-bottom-bar">
+    <button class="bottom-action-btn" onclick="toggleDetailsSheet()">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <span>Details</span>
+    </button>
+    
+    <a id="previewDownloadBtn" class="bottom-action-btn download-btn" href="" download>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      <span>Download</span>
+    </a>
+  </div>
+
+  <!-- Slide-up Details Sheet -->
+  <div id="detailsSheet" class="details-sheet">
+    <div class="details-sheet-header">
+      <h4>Image Details</h4>
+      <button class="close-details-btn" onclick="closeDetailsSheet()">&times;</button>
+    </div>
+    <div class="details-sheet-body">
+      <div class="detail-row">
+        <span class="detail-label">Name</span>
+        <span id="detailName" class="detail-value"></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Path</span>
+        <span id="detailPath" class="detail-value"></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Size</span>
+        <span id="detailSize" class="detail-value"></span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Dimensions</span>
+        <span id="detailDimensions" class="detail-value">Loading...</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">MIME Type</span>
+        <span id="detailType" class="detail-value"></span>
+      </div>
+    </div>
+  </div>
+</div>

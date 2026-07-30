@@ -1,0 +1,1257 @@
+/* ==========================================================================
+   Liquid Glass Concept Style Sheet
+   Designed with premium dark aesthetics, glassmorphic UI, and gooey fluid animations.
+   ========================================================================== */
+
+/* Design Tokens & Theme Variables */
+:root {
+  --font-display:
+    "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Curated Theme Colors */
+  --bg-dark: #0a0a14;
+  --bg-card: rgba(20, 20, 35, 0.5);
+  --bg-card-active: rgba(255, 255, 255, 0.15);
+  --border-glass: rgba(255, 255, 255, 0.12);
+  --border-glass-glow: rgba(255, 255, 255, 0.25);
+
+  /* Gradients */
+  --primary-glow: linear-gradient(
+    135deg,
+    #a855f7,
+    #6366f1
+  ); /* Purple to Indigo */
+  --accent-glow: linear-gradient(135deg, #ec4899, #f43f5e); /* Pink to Red */
+  --green-glow: linear-gradient(135deg, #10b981, #059669); /* Emerald */
+  --blue-glow: linear-gradient(135deg, #3b82f6, #1d4ed8); /* Blue */
+  --gold-glow: linear-gradient(135deg, #eab308, #ca8a04); /* Gold */
+
+  /* HSL accents for transparency controls */
+  --accent-purple-hsl: 271, 91%, 65%;
+  --accent-blue-hsl: 217, 91%, 60%;
+
+  --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+/* Reset and Core Layout */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: #f1f5f9;
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  padding: 40px 20px;
+  background-image: url("images/wall.jpg");
+  background-size: cover;
+  background-position: center;
+  backdrop-filter: blur(50px);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-group label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #a78bfa;
+}
+
+.slider-group {
+  gap: 12px;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #e2e8f0;
+}
+
+.slider-label span:last-child {
+  font-weight: 600;
+  color: #c084fc;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+  border: 2px solid #a855f7;
+  transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.tips-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tips-list li {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #94a3b8;
+  position: relative;
+  padding-left: 18px;
+}
+
+.tips-list li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #c084fc;
+  font-size: 12px;
+}
+
+.control-footer {
+  font-size: 11px;
+  color: #475569;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 15px;
+}
+
+/* ==========================================================================
+   Phone Device Container
+   ========================================================================== */
+#phone-container {
+  width: 410px;
+  height: 840px;
+  background: #111118;
+  border-radius: 55px;
+  padding: 13px;
+  position: relative;
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.8),
+    inset 0 2px 4px rgba(255, 255, 255, 0.1),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+  border: 4px solid #27272a;
+  user-select: none;
+  z-index: 5;
+}
+
+/* Phone physical speakers / buttons */
+.phone-speaker {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: #27272a;
+  border-radius: 4px;
+  z-index: 100;
+}
+
+.phone-button {
+  position: absolute;
+  background: #1e1e24;
+  border-radius: 3px;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.phone-button.power {
+  top: 200px;
+  right: -6px;
+  width: 6px;
+  height: 80px;
+  border-left: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.phone-button.vol-up {
+  top: 170px;
+  left: -6px;
+  width: 6px;
+  height: 50px;
+  border-right: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.phone-button.vol-down {
+  top: 235px;
+  left: -6px;
+  width: 6px;
+  height: 50px;
+  border-right: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+/* Screen bezel (curved screen border) */
+.phone-bezel {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  border-radius: 44px;
+  overflow: hidden;
+  padding: 4px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9);
+}
+
+/* Phone Screen (WebGL Root) */
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  position: relative;
+  overflow: hidden;
+  background-color: #05050a;
+}
+
+/* Screen Wallpaper */
+.screen-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  transform: scale(
+    1.12
+  ); /* Zoom in slightly to crop out baked-in margins from AI generation */
+  transform-origin: center;
+}
+
+/* Home Screen content containing standard app icons & widgets */
+.home-screen-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 24px 35px 24px; /* Reduced top padding to position status bar and notch realistically */
+  z-index: 2; /* Sits below the notification panel layer */
+}
+
+/* Status Bar */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 14px 24px 0 24px;
+  z-index: 50; /* Needs to sit on top for dragging hook */
+  position: relative;
+  box-sizing: border-box;
+}
+
+.dynamic-island-container {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 7px;
+}
+
+.dynamic-island {
+  width: 110px;
+  height: 30px;
+  background: #000000;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12px;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  cursor: grab;
+}
+
+.dynamic-island:active {
+  cursor: grabbing;
+}
+
+.camera-lens {
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle at 3px 3px, #1a1a2e, #050515);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 3px rgba(0, 240, 255, 0.3);
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-icon {
+  width: 15px;
+  height: 15px;
+  opacity: 0.9;
+}
+
+.battery-icon {
+  width: 32px;
+  height: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 4px;
+  padding: 1px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.battery-icon::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 3px;
+  width: 2px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 0 1px 1px 0;
+}
+
+.battery-level {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  bottom: 1px;
+  width: 100%;
+  background: #10b981;
+  border-radius: 2px;
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+  z-index: 1;
+}
+
+.battery-text {
+  position: relative;
+  z-index: 2;
+  font-size: 9px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  line-height: 1;
+  letter-spacing: -0.4px;
+  user-select: none;
+}
+
+/* Time display in status bar */
+.status-time {
+  letter-spacing: -0.2px;
+}
+
+/* Widgets Container */
+.widgets-container {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.clock-widget {
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.clock-widget h1 {
+  font-family: var(--font-display);
+  font-size: 58px;
+  font-weight: 400;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+}
+
+.clock-widget p {
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.weather-mini-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.weather-temp {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.weather-info {
+  display: flex;
+  flex-direction: column;
+  margin-right: auto;
+  margin-left: 15px;
+}
+
+.weather-info span:first-child {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.weather-info span:last-child {
+  font-size: 12px;
+  opacity: 0.65;
+  margin-top: 2px;
+}
+
+.weather-icon {
+  width: 32px;
+  height: 32px;
+}
+
+/* Home Screen App Icons Grid */
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px 12px;
+  margin-top: 20px;
+  margin-bottom: auto;
+}
+
+.app-icon-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-icon-wrapper span {
+  font-size: 11px;
+  font-weight: 500;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  max-width: 70px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.app-icon:hover {
+  transform: scale(1.04) translateY(-1px);
+}
+
+.dock-container .app-icon:hover {
+  transform: scale(1.04) translateY(-1px);
+}
+
+.app-icon:active {
+  transform: scale(0.95);
+}
+
+.app-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.app-icon img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.app-icon p {
+  font-size: 10px;
+  font-weight: 500;
+  color: #ffffff;
+  margin-top: 2px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+
+/* Unique Icon Styles */
+.icon-messages {
+  background: var(--green-glow);
+}
+.icon-notes {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.icon-photos {
+  background: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10px;
+  gap: 2px;
+}
+
+.photos-petal {
+  width: 16px;
+  height: 16px;
+  border-radius: 50% 50% 0 50%;
+  opacity: 0.85;
+}
+.petal-1 {
+  background: #f43f5e;
+  transform: rotate(45deg);
+}
+.petal-2 {
+  background: #3b82f6;
+  transform: rotate(135deg);
+}
+.petal-3 {
+  background: #eab308;
+  transform: rotate(-45deg);
+}
+.petal-4 {
+  background: #10b981;
+  transform: rotate(-135deg);
+}
+
+.icon-safari {
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6, #60a5fa);
+}
+
+.safari-compass {
+  width: 26px;
+  height: 26px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  position: relative;
+}
+
+.safari-compass::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 18px;
+  background: linear-gradient(to bottom, #ef4444 50%, #e2e8f0 50%);
+  transform: translate(-50%, -50%) rotate(45deg);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.icon-maps {
+  background: linear-gradient(135deg, #a7f3d0, #6ee7b7);
+  position: relative;
+}
+
+.icon-maps::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: #f87171;
+  top: 25px;
+  transform: rotate(-15deg);
+}
+
+.maps-pin {
+  width: 12px;
+  height: 12px;
+  background: #ef4444;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.maps-pin::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  top: 4px;
+  left: 4px;
+}
+
+.icon-settings {
+  background: linear-gradient(135deg, #4b5563, #374151);
+}
+
+/* Dock Styling (Bottom items) */
+.dock-container {
+  position: absolute;
+  bottom: 25px;
+  left: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(25px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow:
+    0 15px 30px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  z-index: 50;
+}
+
+.icon-phone {
+  background: var(--green-glow);
+}
+.icon-camera {
+  background: #1f2937;
+}
+.icon-music {
+  background: linear-gradient(135deg, #ec4899, #d946ef, #8b5cf6);
+}
+.icon-mail {
+  background: var(--blue-glow);
+}
+
+/* ==========================================================================
+   Liquid Drag Elements (Gooey effect)
+   ========================================================================== */
+#gooey-liquid-drop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background: rgba(15, 15, 25, 0.8);
+  filter: url(#liquid-goo);
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: top center;
+  transition: opacity 0.2s;
+  opacity: 0;
+}
+
+/* Utility visibility classes */
+.hidden {
+  display: none !important;
+}
+
+/* Responsive adjustment for desktop layout */
+@media (max-width: 900px) {
+  body {
+    flex-direction: column-reverse;
+    gap: 40px;
+    padding: 20px;
+  }
+  .desktop-controls {
+    margin-right: 0;
+    width: 100%;
+    max-width: 410px;
+  }
+}
+
+/* ==========================================================================
+   Custom Modal App Overlays (Glassmorphic Styles for integrated components)
+   ========================================================================== */
+.modal {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 20, 0.45);
+  backdrop-filter: blur(25px);
+  z-index: 100;
+  animation: fadeInModal 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: inherit;
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-content {
+  width: 100%;
+  height: 100%;
+  padding: 50px 18px 25px 18px; /* Offset for dynamic island / status bar */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: #f1f5f9;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+}
+
+.modal-header h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(to right, #e879f9, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.close-modal {
+  color: #94a3b8;
+  font-size: 32px;
+  font-weight: 300;
+  cursor: pointer;
+  line-height: 1;
+  transition:
+    color 0.2s,
+    transform 0.2s;
+  display: inline-block;
+}
+
+.close-modal:hover {
+  color: #fff;
+  transform: scale(1.1);
+}
+
+/* Swiper Container Styles */
+.swiper-container {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+#swiper {
+  position: absolute;
+  top: 44px; /* Below status bar */
+  left: 0;
+  width: 100%;
+  height: calc(100% - 44px);
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.swiper-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: transparent;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 18px 24px 115px 24px; /* Move horizontal/vertical padding here, offset by 115px at bottom to clear floating dock */
+  box-sizing: border-box;
+}
+
+/* Swiper Slide App Icon Override to prevent collision with iOS homescreen styling */
+#swiper .app-icon {
+  width: auto !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  cursor: default !important;
+  transition: none !important;
+  overflow: visible !important;
+}
+
+#swiper .app-icon img {
+  cursor: pointer;
+  width: 58px !important;
+  height: 58px !important;
+  object-fit: cover;
+  border-radius: 14px !important;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+#swiper .app-icon img:hover {
+  transform: scale(1.1) translateY(-2px);
+}
+
+#swiper .app-icon img:active {
+  transform: scale(0.95);
+}
+
+#swiper .app-icon p {
+  color: white !important;
+  margin-top: 5px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6) !important;
+}
+
+#swiper .app-grid {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  padding: 10px 8px !important; /* Margin offset to align exactly with dock content edges */
+  box-sizing: border-box !important;
+  margin-top: auto !important; /* Push grid to the bottom */
+}
+
+/* Controls slide grid uses 2 columns instead of flex */
+.swiper-slide[data-page="controls"] .app-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 8px !important;
+  padding: 10px 0 !important;
+}
+
+.loading-placeholder {
+  color: #94a3b8;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 100px;
+  font-style: italic;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Custom Scrollbar matching existing dark design */
+.modal-content::-webkit-scrollbar,
+#modalText::-webkit-scrollbar,
+.swiper-slide::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-track,
+#modalText::-webkit-scrollbar-track,
+.swiper-slide::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb,
+#modalText::-webkit-scrollbar-thumb,
+.swiper-slide::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+/* Swiper Pagination Indicators (Positioned above dock) */
+.swiper-pagination {
+  position: absolute;
+  bottom: 118px;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  text-align: center;
+}
+
+.swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  opacity: 0.5;
+  margin: 0 5px;
+  transition:
+    opacity 0.3s,
+    background 0.3s;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1;
+  background: #ffffff;
+}
+
+#swiper .swiper-slide {
+  height: 100% !important;
+  width: 100% !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+
+#swiper .BottomApp {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints & Phone Device Support
+   ========================================================================== */
+
+/* Prevent page Y-axis scrolling on all mobile / small viewports */
+@media (max-width: 600px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden !important;
+    padding: 6px 4px;
+  }
+}
+
+/* Short vertical viewports (Desktop / Laptop with smaller height) */
+@media (max-height: 870px) and (min-width: 481px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    padding: 12px 10px;
+  }
+  #phone-container {
+    height: calc(100dvh - 24px);
+    max-height: 840px;
+    width: calc((100dvh - 24px) * (410 / 840));
+    max-width: 410px;
+  }
+}
+
+/* Medium phone devices & small tablets (max-width: 480px) */
+@media (max-width: 480px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden !important;
+    padding: 8px 4px;
+  }
+
+  #phone-container {
+    height: min(760px, calc(100dvh - 16px));
+    width: min(370px, calc((100dvh - 16px) * (370 / 760)));
+    max-width: calc(100vw - 8px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 44px;
+    padding: 10px;
+    border-width: 3px;
+  }
+
+  .phone-bezel {
+    border-radius: 36px;
+  }
+
+  .phone-screen, #notification-drawer, .modal {
+    border-radius: 32px !important;
+  }
+
+  .clock-widget h1 {
+    font-size: 48px;
+  }
+
+  .dock-container {
+    bottom: 18px;
+    left: 14px;
+    right: 14px;
+    padding: 10px;
+    border-radius: 24px;
+  }
+
+  .swiper-pagination {
+    bottom: 104px;
+  }
+}
+
+/* Small phone devices (under 390 screen width: max-width: 390px) */
+@media (max-width: 390px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden !important;
+    padding: 6px 4px;
+  }
+
+  #phone-container {
+    height: min(685px, calc(100dvh - 12px));
+    width: min(335px, calc((100dvh - 12px) * (335 / 685)));
+    max-width: calc(100vw - 8px);
+    max-height: calc(100dvh - 12px);
+    border-radius: 40px;
+    padding: 8px;
+    border-width: 3px;
+  }
+
+  .phone-bezel {
+    border-radius: 34px;
+    padding: 3px;
+  }
+
+  .phone-screen, #notification-drawer, .modal {
+    border-radius: 30px !important;
+  }
+
+  .phone-speaker {
+    width: 50px;
+    height: 3px;
+    top: 4px;
+  }
+
+  .status-bar {
+    height: 36px;
+    font-size: 11px;
+    padding: 8px 12px 0 12px;
+  }
+
+  .dynamic-island-container {
+    top: 5px;
+  }
+
+  .dynamic-island {
+    width: 95px;
+    height: 25px;
+    padding-right: 10px;
+  }
+
+  .camera-lens {
+    width: 8px;
+    height: 8px;
+  }
+
+  .battery-icon {
+    width: 28px;
+    height: 13px;
+  }
+
+  .battery-text {
+    font-size: 8px;
+  }
+
+  .home-screen-content {
+    padding: 12px 12px 24px 12px;
+  }
+
+  .clock-widget h1 {
+    font-size: 42px;
+  }
+
+  .clock-widget p {
+    font-size: 12px;
+  }
+
+  .widgets-container {
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .weather-mini-card {
+    padding: 10px 12px;
+    border-radius: 16px;
+  }
+
+  .weather-temp {
+    font-size: 24px;
+  }
+
+  .weather-info span:first-child {
+    font-size: 12px;
+  }
+
+  .weather-info span:last-child {
+    font-size: 10px;
+  }
+
+  .weather-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .apps-grid {
+    gap: 12px 6px;
+    margin-top: 10px;
+  }
+
+  .app-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .app-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .app-icon img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .app-icon-wrapper span {
+    font-size: 10px;
+    max-width: 60px;
+  }
+
+  .dock-container {
+    bottom: 14px;
+    left: 10px;
+    right: 10px;
+    padding: 7px 8px;
+    border-radius: 20px;
+  }
+
+  .dock-container .app-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .dock-container .app-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .swiper-slide {
+    padding: 12px 12px 88px 12px !important;
+  }
+
+  #swiper .app-icon img {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 12px !important;
+  }
+
+  #swiper .app-icon p {
+    font-size: 10px !important;
+  }
+
+  .swiper-pagination {
+    bottom: 86px;
+  }
+}
+
+/* Ultra small devices (under 340 screen width) */
+@media (max-width: 340px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden !important;
+    padding: 4px 2px;
+  }
+
+  #phone-container {
+    height: min(600px, calc(100dvh - 8px));
+    width: min(295px, calc((100dvh - 8px) * (295 / 600)));
+    max-width: calc(100vw - 4px);
+    max-height: calc(100dvh - 8px);
+    border-radius: 34px;
+    padding: 5px;
+    border-width: 2px;
+  }
+
+  .phone-bezel {
+    border-radius: 28px;
+    padding: 2px;
+  }
+
+  .phone-screen, #notification-drawer, .modal {
+    border-radius: 24px !important;
+  }
+
+  .clock-widget h1 {
+    font-size: 36px;
+  }
+
+  .dock-container {
+    bottom: 10px;
+    left: 6px;
+    right: 6px;
+    padding: 5px 6px;
+  }
+
+  .dock-container .app-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  #swiper .app-icon img {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+  }
+
+  .swiper-slide {
+    padding: 8px 8px 75px 8px !important;
+  }
+
+  .swiper-pagination {
+    bottom: 74px;
+  }
+}
+
+

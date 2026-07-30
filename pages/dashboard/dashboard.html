@@ -1,0 +1,36 @@
+<div class="BottomApp">
+
+  <div class="clock">
+    <div class="time"></div>
+    <div class="date"></div>
+  </div>
+
+
+  <!-- NEW: Shared Files Section with Progress Bar -->
+  <div id="sharedFilesSection" class="shared-files-container" style="display: none;">
+    <div class="shared-files-title">📱 Shared Files from Device</div>
+    <div id="filesList" class="files-list"></div>
+    <button onclick="downloadAllFiles()" class="download-all-btn">Download All Files</button>
+    <div id="downloadStatus" class="download-status"></div>
+  </div>
+
+
+  <div class="app-grid">
+    <div class="app-icon" onclick="logOut()">
+      <img src="images/logout.png" alt="Lock" />
+      <p>Lock</p>
+    </div>
+    <div class="app-icon">
+      <img src="images/gallery.png" alt="Gallery" onclick="galleryManager()" />
+      <p>Gallery</p>
+    </div>
+    <div class="app-icon">
+      <img src="images/app.png" alt="All Apps" />
+      <p>All Apps</p>
+    </div>
+    <div class="app-icon">
+      <img src="images/file_manager.png" alt="App 4" onclick="fileManager()" />
+      <p>Files</p>
+    </div>
+  </div>
+</div>
