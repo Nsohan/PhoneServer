@@ -1,5 +1,6 @@
 const fetchGetText = async (url) => {
-  const result = await fetch(url);
+  const finalUrl = typeof window.getApiUrl === "function" ? window.getApiUrl(url) : url;
+  const result = await fetch(finalUrl);
   return await result.text();
 };
 
@@ -40,7 +41,7 @@ async function toggleLogin() {
 
   if (authToken) {
     try {
-      const response = await fetch("/auth", {
+      const response = await fetch(window.getApiUrl("/auth"), {
         method: "GET",
         headers: {
           'Authorization': `Bearer ${authToken}`
@@ -159,7 +160,7 @@ function clearInput() {
 }
 
 async function submitLogin() {
-  const response = await fetch("/login", {
+  const response = await fetch(window.getApiUrl("/login"), {
     method: "POST",
     body: JSON.stringify({ password: passcode }),
     headers: {
@@ -203,7 +204,7 @@ ClipTextElement.onkeyup = (e) => {
 };
 
 const sendClipText = (command) =>
-  fetch(`/command?clip=${encodeURIComponent(command)}`);
+  fetch(window.getApiUrl(`/command?clip=${encodeURIComponent(command)}`));
 
 // Create an AbortController instance
 let abortController = new AbortController();
@@ -215,7 +216,7 @@ const updateClipboard = async () => {
 
   try {
     // Start the fetch request with an AbortController signal
-    const responsePromise = fetch("/clipboard", { signal });
+    const responsePromise = fetch(window.getApiUrl("/clipboard"), { signal });
 
     // Set a timeout to abort the request if it takes longer than 1 second
     const timeoutId = setTimeout(() => {
@@ -313,7 +314,7 @@ function uploadFile(file, index, totalSize) {
     formData.append("file", file);
 
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/files", true);
+    xhr.open("POST", window.getApiUrl("/files"), true);
 
     // Set headers
     xhr.setRequestHeader("X-Total-Size", totalSize.toString());
@@ -393,7 +394,7 @@ async function uploadFiles() {
 
 //receive file req
 const sendReceiveReq = (command) =>
-  fetch(`/filereq?filereq=${encodeURIComponent(command)}`);
+  fetch(window.getApiUrl(`/filereq?filereq=${encodeURIComponent(command)}`));
 
 const receiveFiles = () => {
   // Display the status message

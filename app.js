@@ -5,18 +5,18 @@
    ========================================================================== */
 
 // DOM Selectors
-const screenRoot = document.getElementById('phone-screen-root');
-const dynamicIsland = document.getElementById('phone-dynamic-island');
-const statusTime = document.getElementById('status-time-display');
-const homeTime = document.getElementById('home-time-display');
-const homeDate = document.getElementById('home-date-display');
-const gooeyDrop = document.getElementById('gooey-liquid-drop');
+const screenRoot = document.getElementById("phone-screen-root");
+const dynamicIsland = document.getElementById("phone-dynamic-island");
+const statusTime = document.getElementById("status-time-display");
+const homeTime = document.getElementById("home-time-display");
+const homeDate = document.getElementById("home-date-display");
+const gooeyDrop = document.getElementById("gooey-liquid-drop");
 
 // Control elements in desktop panel
-const sliderRefraction = document.getElementById('slider-refraction');
-const sliderBlur = document.getElementById('slider-blur');
-const valRefraction = document.getElementById('val-refraction');
-const valBlur = document.getElementById('val-blur');
+const sliderRefraction = document.getElementById("slider-refraction");
+const sliderBlur = document.getElementById("slider-blur");
+const valRefraction = document.getElementById("val-refraction");
+const valBlur = document.getElementById("val-blur");
 
 // ==========================================================================
 // 1. Time and Date Updates
@@ -25,25 +25,33 @@ function updateDateTime() {
   const now = new Date();
 
   // Format hours and minutes
-  const hours = String(now.getHours()).padStart(2, '0');
-  const minutes = String(now.getMinutes()).padStart(2, '0');
+  const hours = String(now.getHours()).padStart(2, "0");
+  const minutes = String(now.getMinutes()).padStart(2, "0");
   const timeStr = `${hours}:${minutes}`;
 
   // Update UI time
   if (statusTime) statusTime.textContent = timeStr;
   if (homeTime) homeTime.textContent = timeStr;
 
-  document.querySelectorAll('.drawer-time').forEach(el => el.textContent = timeStr);
+  document
+    .querySelectorAll(".drawer-time")
+    .forEach((el) => (el.textContent = timeStr));
 
   // Format date (e.g. "Tue, Jul 28")
-  const options = { weekday: 'short', month: 'short', day: 'numeric' };
-  const dateStr = now.toLocaleDateString('en-US', options);
+  const options = { weekday: "short", month: "short", day: "numeric" };
+  const dateStr = now.toLocaleDateString("en-US", options);
   if (homeDate) homeDate.textContent = dateStr;
-  document.querySelectorAll('.drawer-date').forEach(el => el.textContent = dateStr);
+  document
+    .querySelectorAll(".drawer-date")
+    .forEach((el) => (el.textContent = dateStr));
 
   // Sync internal page clocks if they exist
-  document.querySelectorAll('.time').forEach(el => el.textContent = timeStr);
-  document.querySelectorAll('.date').forEach(el => el.textContent = dateStr);
+  document
+    .querySelectorAll(".time")
+    .forEach((el) => (el.textContent = timeStr));
+  document
+    .querySelectorAll(".date")
+    .forEach((el) => (el.textContent = dateStr));
 }
 setInterval(updateDateTime, 1000);
 updateDateTime();
@@ -52,7 +60,9 @@ updateDateTime();
 // 2. LiquidGlass Engine Management (SVG Displacement)
 // ==========================================================================
 function updateGlassConfig() {
-  const refractionVal = sliderRefraction ? parseFloat(sliderRefraction.value) : 0.85;
+  const refractionVal = sliderRefraction
+    ? parseFloat(sliderRefraction.value)
+    : 0.85;
   const blurVal = sliderBlur ? parseInt(sliderBlur.value) : 17;
 
   // Update labels if they exist
@@ -60,26 +70,33 @@ function updateGlassConfig() {
   if (valBlur) valBlur.textContent = `${blurVal}px`;
 
   // For SVG fallback, we update CSS filter variables
-  const drawer = document.getElementById('notification-drawer');
+  const drawer = document.getElementById("notification-drawer");
   if (drawer) {
     drawer.style.backdropFilter = `url(#liquid-refraction-svg) blur(${blurVal}px)`;
   }
-  const turb = document.querySelector('#liquid-refraction-svg feTurbulence');
-  const displace = document.querySelector('#liquid-refraction-svg feDisplacementMap');
-  if (turb) turb.setAttribute('baseFrequency', (0.01 + (refractionVal * 0.01)).toFixed(3));
-  if (displace) displace.setAttribute('scale', (refractionVal * 25).toFixed(0));
+  const turb = document.querySelector("#liquid-refraction-svg feTurbulence");
+  const displace = document.querySelector(
+    "#liquid-refraction-svg feDisplacementMap",
+  );
+  if (turb)
+    turb.setAttribute(
+      "baseFrequency",
+      (0.01 + refractionVal * 0.01).toFixed(3),
+    );
+  if (displace) displace.setAttribute("scale", (refractionVal * 25).toFixed(0));
 }
 
-if (sliderRefraction) sliderRefraction.addEventListener('input', updateGlassConfig);
-if (sliderBlur) sliderBlur.addEventListener('input', updateGlassConfig);
+if (sliderRefraction)
+  sliderRefraction.addEventListener("input", updateGlassConfig);
+if (sliderBlur) sliderBlur.addEventListener("input", updateGlassConfig);
 
 // App Icons clicks micro-animations
-const appIcons = document.querySelectorAll('.app-icon');
-appIcons.forEach(icon => {
-  icon.addEventListener('click', () => {
-    icon.style.transform = 'scale(0.85)';
+const appIcons = document.querySelectorAll(".app-icon");
+appIcons.forEach((icon) => {
+  icon.addEventListener("click", () => {
+    icon.style.transform = "scale(0.85)";
     setTimeout(() => {
-      icon.style.transform = '';
+      icon.style.transform = "";
     }, 150);
   });
 });
@@ -88,7 +105,9 @@ appIcons.forEach(icon => {
 // 6. Dynamic Page & Modal App Loader (Ported from homeScript.js)
 // ==========================================================================
 const fetchGetText = async (url) => {
-  const result = await fetch(url);
+  const finalUrl =
+    typeof window.getApiUrl === "function" ? window.getApiUrl(url) : url;
+  const result = await fetch(finalUrl);
   return await result.text();
 };
 window.fetchGetText = fetchGetText; // Expose globally for pages scripts
@@ -100,7 +119,9 @@ const loadPages = async () => {
       const htmlResponse = await fetch(`pages/${page}/${page}.html`);
       if (!htmlResponse.ok) throw new Error(`HTML for ${page} failed`);
       const htmlText = await htmlResponse.text();
-      const slide = document.querySelector(`.swiper-slide[data-page="${page}"]`);
+      const slide = document.querySelector(
+        `.swiper-slide[data-page="${page}"]`,
+      );
       if (slide) {
         slide.innerHTML = htmlText;
       }
@@ -167,7 +188,8 @@ const loadApps = async () => {
         const script = document.createElement("script");
         script.src = `Apps/${app}/${app}.js`;
         script.onload = () => resolve();
-        script.onerror = () => reject(new Error(`Script for app ${app} failed`));
+        script.onerror = () =>
+          reject(new Error(`Script for app ${app} failed`));
         document.body.appendChild(script);
       });
     } catch (e) {
@@ -209,7 +231,7 @@ window.updateBatteryUI = updateBatteryUI;
 
 // Global Variables fetch (Model, Battery, Mode)
 const sendVar = (command) => {
-  fetch(`/variable?status=${encodeURIComponent(command)}`)
+  fetch(window.getApiUrl(`/variable?status=${encodeURIComponent(command)}`))
     .then((response) => response.json())
     .then((variableValue) => {
       if (variableValue && variableValue.batteryLevel) {
@@ -228,7 +250,7 @@ const updatePhoneStatus = async () => {
   const signal = controller.signal;
 
   try {
-    const responsePromise = fetch("/phonestatus", { signal });
+    const responsePromise = fetch(window.getApiUrl("/phonestatus"), { signal });
     const timeoutId = setTimeout(() => {
       controller.abort();
     }, 1000);
@@ -237,12 +259,16 @@ const updatePhoneStatus = async () => {
     clearTimeout(timeoutId);
 
     let text = await response.text();
-    text = text.replace(/:\s*%[A-Za-z0-9_]+/g, ': null');
-    text = text.replace(/:\s*(?=\s*\})/g, ': null');
+    text = text.replace(/:\s*%[A-Za-z0-9_]+/g, ": null");
+    text = text.replace(/:\s*(?=\s*\})/g, ": null");
     const data = JSON.parse(text);
 
     // 1. Sync Battery level & text
-    if (data.battery && data.battery.state && !data.battery.state.startsWith("%")) {
+    if (
+      data.battery &&
+      data.battery.state &&
+      !data.battery.state.startsWith("%")
+    ) {
       updateBatteryUI(data.battery.state);
     }
 
@@ -251,7 +277,11 @@ const updatePhoneStatus = async () => {
       const appName = data.currentOpenedApp.app;
       const currentAppEl = document.querySelector("#current_app");
       if (currentAppEl) {
-        if (appName && !appName.startsWith("%") && appName.toLowerCase() !== "null") {
+        if (
+          appName &&
+          !appName.startsWith("%") &&
+          appName.toLowerCase() !== "null"
+        ) {
           currentAppEl.textContent = `Current Opened App: ${appName}`;
         } else {
           currentAppEl.textContent = "No app currently open";
@@ -289,10 +319,23 @@ const updatePhoneStatus = async () => {
       data.currentSong.song &&
       !data.currentSong.song.startsWith("%par")
     ) {
-      const songTitle = document.querySelector("#current_song, .song-title");
-      if (songTitle) {
-        songTitle.textContent = `Now playing: ${data.currentSong.song}`;
-      }
+      const rawSong = data.currentSong.song;
+      const songElements = document.querySelectorAll(
+        "#current_song, .song-title",
+      );
+      songElements.forEach((el) => {
+        el.textContent = `${rawSong}`;
+      });
+
+      const artistElements = document.querySelectorAll(".song-artist");
+      artistElements.forEach((el) => {
+        if (rawSong.includes(" - ")) {
+          const parts = rawSong.split(" - ");
+          el.textContent = parts[parts.length - 1].trim();
+        } else {
+          el.textContent = "";
+        }
+      });
     }
   } catch (error) {
     if (error.name !== "AbortError") {
@@ -308,7 +351,7 @@ const updateClipboard = async () => {
   const signal = controller.signal;
 
   try {
-    const responsePromise = fetch("/clipboard", { signal });
+    const responsePromise = fetch(window.getApiUrl("/clipboard"), { signal });
     const timeoutId = setTimeout(() => {
       controller.abort();
     }, 1000);
@@ -343,7 +386,7 @@ window.logOut = logOut;
 // ==========================================================================
 // 7. Application Startup
 // ==========================================================================
-window.addEventListener('load', () => {
+window.addEventListener("load", () => {
   setTimeout(() => {
     updateGlassConfig();
   }, 300);
@@ -351,7 +394,7 @@ window.addEventListener('load', () => {
   // Authenticate and load modules
   const token = localStorage.getItem("TaskerAT");
   if (token) {
-    fetch("/auth", {
+    fetch(window.getApiUrl("/auth"), {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,

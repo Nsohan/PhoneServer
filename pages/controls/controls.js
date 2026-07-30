@@ -18,7 +18,7 @@ window.setupControlsPage = () => {
 };
 
 const getTasks = () => {
-  fetch(`/tasks?task=${encodeURIComponent("tasks")}`)
+  fetch(window.getApiUrl(`/tasks?task=${encodeURIComponent("tasks")}`))
     .then((response) => response.text())
     .then((taskList) => {
       const selectElement = document.getElementById("tasks");
@@ -47,7 +47,7 @@ window.sendSelectedTask = () => {
   const selectedTask = selectElement.value;
 
   if (selectedTask) {
-    fetch(`/tasks?set_task=${encodeURIComponent(selectedTask)}`)
+    fetch(window.getApiUrl(`/tasks?set_task=${encodeURIComponent(selectedTask)}`))
       .catch((error) => {
         console.error("Error sending selected task:", error);
       });
@@ -57,20 +57,20 @@ window.sendSelectedTask = () => {
 // Command dispatcher functions
 window.sayHello = () => sendSay("Hello everyone!");
 const sendSay = (command) =>
-  fetch(`/command?say=${encodeURIComponent(command)}`);
+  fetch(window.getApiUrl(`/command?say=${encodeURIComponent(command)}`));
 
 window.shutUp = () => sendShutUp("ShutUp");
 const sendShutUp = (command) =>
-  fetch(`/command?shut=${encodeURIComponent(command)}`);
+  fetch(window.getApiUrl(`/command?shut=${encodeURIComponent(command)}`));
 
 window.killApp = () => sendKillApp("KillApp");
 const sendKillApp = (command) =>
-  fetch(`/command?killapp=${encodeURIComponent(command)}`);
+  fetch(window.getApiUrl(`/command?killapp=${encodeURIComponent(command)}`));
 
 window.lock = () => sendLock("lock");
 const sendLock = (command) =>
-  fetch(`/command?lock=${encodeURIComponent(command)}`);
+  fetch(window.getApiUrl(`/command?lock=${encodeURIComponent(command)}`));
 
 window.unlock = () => sendUnlock("unlock");
 const sendUnlock = (command) =>
-  fetch(`/command?unlock=${encodeURIComponent(command)}`);
+  fetch(window.getApiUrl(`/command?unlock=${encodeURIComponent(command)}`));

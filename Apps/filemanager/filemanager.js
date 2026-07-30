@@ -26,7 +26,7 @@ window.processThumbnailQueue = async () => {
 
   try {
     const response = await fetch(
-      `/filemanager?sublist=${encodeURIComponent(item)}`,
+      window.getApiUrl(`/filemanager?sublist=${encodeURIComponent(item)}`),
     );
     if (response.ok) {
       const contentType = response.headers.get("Content-Type");
@@ -55,7 +55,7 @@ window.processThumbnailQueue = async () => {
 window.fileManager = () => sendFileManager("mainList");
 
 const sendFileManager = (command) => {
-  fetch(`/filemanager?mainlist=${encodeURIComponent(command)}&info=true`)
+  fetch(window.getApiUrl(`/filemanager?mainlist=${encodeURIComponent(command)}&info=true`))
     .then((response) =>
       response.text().then((text) => {
         if (response.status === 200) {
@@ -321,7 +321,7 @@ const subItems = (item, element) => {
     element.style.pointerEvents = "none";
   }
 
-  fetch(`/filemanager?sublist=${encodeURIComponent(item)}&info=true`)
+  fetch(window.getApiUrl(`/filemanager?sublist=${encodeURIComponent(item)}&info=true`))
     .then(async (response) => {
       if (!response.ok) {
         throw new Error("Network response was not ok");

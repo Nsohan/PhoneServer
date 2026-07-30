@@ -7,7 +7,7 @@ window.galleryManager = () => {
 };
 
 const sendGalleryManager = (command) => {
-  fetch(`/filemanager?mainlist=${encodeURIComponent(command)}`)
+  fetch(window.getApiUrl(`/filemanager?mainlist=${encodeURIComponent(command)}`))
     .then((response) =>
       response.text().then((text) => {
         if (response.status === 200) {
@@ -150,7 +150,7 @@ const showGalleryModal = (itemsArray) => {
 // Looks inside a folder for its first image file, then loads that image
 // into the given <img> element using the existing sequential thumbnail queue.
 const loadFolderThumbnail = (folderPath, imgElement) => {
-  fetch(`/filemanager?sublist=${encodeURIComponent(folderPath)}`)
+  fetch(window.getApiUrl(`/filemanager?sublist=${encodeURIComponent(folderPath)}`))
     .then((response) => response.text())
     .then((text) => {
       const entries = text.split(",");
@@ -178,7 +178,7 @@ const loadFolderThumbnail = (folderPath, imgElement) => {
 
 const navigateGallery = (item) => {
   galleryPath.push(item);
-  fetch(`/filemanager?sublist=${encodeURIComponent(item)}`)
+  fetch(window.getApiUrl(`/filemanager?sublist=${encodeURIComponent(item)}`))
     .then((response) => response.text())
     .then((text) => {
       const itemsArray = text.split(",");
@@ -193,7 +193,7 @@ const goGalleryBack = () => {
     galleryPath.length > 0 ? galleryPath[galleryPath.length - 1] : "mainList";
 
   if (galleryPath.length > 0) {
-    fetch(`/filemanager?sublist=${encodeURIComponent(previousPath)}`)
+    fetch(window.getApiUrl(`/filemanager?sublist=${encodeURIComponent(previousPath)}`))
       .then((response) => response.text())
       .then((text) => {
         const itemsArray = text.split(",");
@@ -219,7 +219,7 @@ const openGalleryImage = (item, element) => {
     element.style.pointerEvents = "none";
   }
 
-  fetch(`/filemanager?sublist=${encodeURIComponent(item)}`)
+  fetch(window.getApiUrl(`/filemanager?sublist=${encodeURIComponent(item)}`))
     .then(async (response) => {
       if (!response.ok) throw new Error("Network error");
 

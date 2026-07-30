@@ -29,114 +29,7 @@
         </div>
 
         <div class="drawer-notifications-list">
-          <!-- Card 1: System UI Transferring files -->
-          <div class="notif-card">
-            <div class="notif-icon-bubble system-bubble">
-              <svg viewBox="0 0 24 24">
-                <path fill="white"
-                  d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z" />
-              </svg>
-            </div>
-            <div class="notif-body">
-              <div class="notif-title-row">
-                <span class="notif-sender">System UI &bull; 5 minutes ago</span>
-                <button class="notif-expand-btn">
-                  <svg viewBox="0 0 24 24">
-                    <path fill="currentColor" d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
-                  </svg>
-                </button>
-              </div>
-              <h4 class="notif-title">Transferring files via USB</h4>
-              <p class="notif-message">Tap for more options</p>
-            </div>
-          </div>
-
-          <!-- Card 2: USB Debugging enabled -->
-          <div class="notif-card">
-            <div class="notif-icon-bubble system-bubble">
-              <svg viewBox="0 0 24 24">
-                <path fill="white" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z" />
-              </svg>
-            </div>
-            <div class="notif-body">
-              <div class="notif-title-row">
-                <span class="notif-sender">System UI &bull; 5 minutes ago</span>
-                <button class="notif-expand-btn">
-                  <svg viewBox="0 0 24 24">
-                    <path fill="currentColor" d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
-                  </svg>
-                </button>
-              </div>
-              <h4 class="notif-title">USB debugging enabled</h4>
-              <p class="notif-message">Disable USB debugging</p>
-            </div>
-          </div>
-
-          <!-- Card 3: Sohan message -->
-          <div class="notif-card">
-            <div class="notif-icon-bubble message-bubble">
-              <svg viewBox="0 0 24 24">
-                <path fill="white"
-                  d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
-              </svg>
-            </div>
-            <div class="notif-body">
-              <div class="notif-title-row">
-                <span class="notif-sender">Sohan &bull; 2 minutes ago</span>
-                <button class="notif-expand-btn">
-                  <svg viewBox="0 0 24 24">
-                    <path fill="currentColor" d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
-                  </svg>
-                </button>
-              </div>
-              <h4 class="notif-title">New Message</h4>
-              <p class="notif-message">Check out this liquid glass effect! It looks absolutely incredible.</p>
-            </div>
-          </div>
-
-          <!-- Card 4: System update -->
-          <div class="notif-card">
-            <div class="notif-icon-bubble system-bubble">
-              <svg viewBox="0 0 24 24">
-                <path fill="white"
-                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
-              </svg>
-            </div>
-            <div class="notif-body">
-              <div class="notif-title-row">
-                <span class="notif-sender">System Update &bull; 15 minutes ago</span>
-                <button class="notif-expand-btn">
-                  <svg viewBox="0 0 24 24">
-                    <path fill="currentColor" d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
-                  </svg>
-                </button>
-              </div>
-              <h4 class="notif-title">Fluid Glass OS v20.0</h4>
-              <p class="notif-message">Fluid Glass OS v20.0 is ready to install. Touch to update.</p>
-            </div>
-          </div>
-
-          <!-- Card 5: Calendar -->
-          <div class="notif-card">
-            <div class="notif-icon-bubble calendar-bubble">
-              <svg viewBox="0 0 24 24">
-                <path fill="white"
-                  d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z" />
-              </svg>
-            </div>
-            <div class="notif-body">
-              <div class="notif-title-row">
-                <span class="notif-sender">Calendar &bull; 1 hour ago</span>
-                <button class="notif-expand-btn">
-                  <svg viewBox="0 0 24 24">
-                    <path fill="currentColor" d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
-                  </svg>
-                </button>
-              </div>
-              <h4 class="notif-title">Upcoming Event</h4>
-              <p class="notif-message">Pair programming session at 10:00 PM starts soon.</p>
-            </div>
-          </div>
+          <!-- Dynamic Notifications rendered by JS -->
         </div>
       </div>
 
@@ -197,27 +90,21 @@
               </div>
               <div class="qs-media-info">
                 <span class="song-title">Not playing</span>
-                <span class="song-artist">Antigravity</span>
+                <span class="song-artist"></span>
               </div>
             </div>
             <div class="qs-media-controls">
-              <button class="music-btn" id="music-prev">
-                <svg viewBox="0 0 24 24">
-                  <path fill="currentColor" d="M6 6h2v12H6zm3.5 6L18 18V6z" />
-                </svg>
+              <button command="previous" class="music-btn media_button" title="Previous">
+                <img src="images/previous.png" alt="Previous">
               </button>
-              <button class="music-btn play-pause-btn" id="music-play-pause">
-                <svg id="icon-play" viewBox="0 0 24 24">
-                  <path fill="currentColor" d="M8 5v14l11-7z" />
-                </svg>
-                <svg id="icon-pause" class="hidden" viewBox="0 0 24 24">
-                  <path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-                </svg>
+              <button command="play_pause" class="music-btn media_button" title="Play/Pause">
+                <img src="images/play.png" alt="Play/Pause">
               </button>
-              <button class="music-btn" id="music-next">
-                <svg viewBox="0 0 24 24">
-                  <path fill="currentColor" d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
-                </svg>
+              <button command="stop" class="music-btn media_button" title="Stop">
+                <img src="images/stop.png" alt="Stop">
+              </button>
+              <button command="next" class="music-btn media_button" title="Next">
+                <img src="images/next.png" alt="Next">
               </button>
             </div>
           </div>

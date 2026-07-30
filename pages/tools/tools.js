@@ -86,16 +86,16 @@ window.setupToolsPage = () => {
 };
 
 const sendWrite = (command) =>
-  fetch(`/command?write=${encodeURIComponent(command)}`);
+  fetch(window.getApiUrl(`/command?write=${encodeURIComponent(command)}`));
 
 const sendWriteToSay = (command) =>
-  fetch(`/command?saytext=${encodeURIComponent(command)}`);
+  fetch(window.getApiUrl(`/command?saytext=${encodeURIComponent(command)}`));
 
 const sendClipText = (command) =>
-  fetch(`/command?clip=${encodeURIComponent(command)}`);
+  fetch(window.getApiUrl(`/command?clip=${encodeURIComponent(command)}`));
 
 const sendRun = (command) =>
-  fetch(`/command?run=${encodeURIComponent(command)}`);
+  fetch(window.getApiUrl(`/command?run=${encodeURIComponent(command)}`));
 
 // Drag drop helpers
 function preventDefaults(e) {
@@ -130,7 +130,7 @@ function uploadFile(file, index, totalSize) {
     formData.append("file", file);
 
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/files", true);
+    xhr.open("POST", window.getApiUrl("/files"), true);
 
     xhr.setRequestHeader("X-Total-Size", totalSize.toString());
     xhr.setRequestHeader("X-File-Name", file.name);
@@ -205,7 +205,7 @@ window.uploadFiles = async () => {
 
 // Receive files helpers
 const sendReceiveReq = (command) =>
-  fetch(`/filereq?filereq=${encodeURIComponent(command)}`);
+  fetch(window.getApiUrl(`/filereq?filereq=${encodeURIComponent(command)}`));
 
 window.receiveFiles = () => {
   const statusMessage = document.getElementById("statusMessage");

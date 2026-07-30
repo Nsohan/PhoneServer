@@ -69,7 +69,7 @@ async function fetchScreenVisualization() {
   const signal = controller.signal;
 
   try {
-    const url = `/screendata?format=${screenVisualizationFormat}`;
+    const url = window.getApiUrl(`/screendata?format=${screenVisualizationFormat}`);
 
     const timeoutId = setTimeout(() => {
       controller.abort();

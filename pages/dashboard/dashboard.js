@@ -75,7 +75,7 @@ window.downloadSingleFile = async (filePath, fileName, index) => {
 
   try {
     const response = await fetch(
-      `/rs_files?path=${encodeURIComponent(filePath)}`
+      window.getApiUrl(`/rs_files?path=${encodeURIComponent(filePath)}`)
     );
 
     if (!response.ok) {
@@ -200,7 +200,7 @@ window.downloadAllFiles = async () => {
 
     try {
       const response = await fetch(
-        `/rs_files?path=${encodeURIComponent(filePath)}`
+        window.getApiUrl(`/rs_files?path=${encodeURIComponent(filePath)}`)
       );
 
       if (response.ok) {
