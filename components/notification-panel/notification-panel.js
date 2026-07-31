@@ -351,11 +351,14 @@
       window.addEventListener(
         "touchmove",
         (e) => {
-          if (isDraggingSlideTrack && isHorizontalGesture === true) {
+          if (isDraggingSlideTrack) {
             handleSlideDragMove(e.touches[0].clientX, e.touches[0].clientY);
+            if (isHorizontalGesture === true && e.cancelable) {
+              e.preventDefault();
+            }
           }
         },
-        { passive: true },
+        { passive: false },
       );
 
       window.addEventListener("touchend", (e) => {
