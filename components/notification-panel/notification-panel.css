@@ -14,14 +14,14 @@
   flex-direction: column;
   transform: translateY(-105%); /* Start completely rolled up */
   will-change: transform;
-  
+
   /* Original Refractive Glass Background */
   background: rgba(10, 10, 18, 0.4);
   backdrop-filter: url(#liquid-refraction-svg) blur(30px);
   border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.12));
-  box-shadow: 
-    0 30px 100px rgba(0,0,0,0.6),
-    inset 0 1px 0 rgba(255,255,255,0.15);
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0),
+    inset 0 1px 0 rgba(255, 255, 255, 0);
   border-radius: inherit;
   overflow: hidden;
 }
@@ -74,7 +74,7 @@
 }
 
 .slide-time {
-  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-family: var(--font-display, "Outfit", sans-serif);
   font-size: 22px;
   font-weight: 600;
   color: #ffffff;
@@ -98,7 +98,9 @@
   justify-content: center;
   color: #fff;
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
+  transition:
+    background 0.2s,
+    transform 0.15s;
 }
 
 .icon-btn:hover {
@@ -167,7 +169,9 @@
   gap: 12px;
   align-items: center;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-  transition: background 0.2s, transform 0.2s;
+  transition:
+    background 0.2s,
+    transform 0.2s;
 }
 
 .notif-card:hover {
@@ -197,9 +201,15 @@
   height: 18px;
 }
 
-.message-bubble { background: var(--green-glow, linear-gradient(135deg, #10b981, #059669)); }
-.system-bubble { background: linear-gradient(135deg, #3b82f6, #6366f1); }
-.calendar-bubble { background: var(--accent-glow, linear-gradient(135deg, #ec4899, #f43f5e)); }
+.message-bubble {
+  background: var(--green-glow, linear-gradient(135deg, #10b981, #059669));
+}
+.system-bubble {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+}
+.calendar-bubble {
+  background: var(--accent-glow, linear-gradient(135deg, #ec4899, #f43f5e));
+}
 
 .notif-body {
   flex: 1;
@@ -273,7 +283,9 @@
   align-items: center;
   gap: 10px;
   cursor: pointer;
-  transition: background 0.25s, border-color 0.25s;
+  transition:
+    background 0.25s,
+    border-color 0.25s;
 }
 
 .network-card.active {
@@ -290,7 +302,9 @@
   align-items: center;
   justify-content: center;
   color: #fff;
-  transition: background 0.25s, color 0.25s;
+  transition:
+    background 0.25s,
+    color 0.25s;
 }
 
 .network-card.active .net-icon-circle {
@@ -381,7 +395,9 @@
   justify-content: center;
   cursor: pointer;
   padding: 0;
-  transition: background 0.2s, transform 0.15s;
+  transition:
+    background 0.2s,
+    transform 0.15s;
 }
 
 .music-btn:hover {
@@ -536,7 +552,9 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
+  transition:
+    background 0.2s,
+    transform 0.15s;
 }
 
 .bottom-action-btn:hover {

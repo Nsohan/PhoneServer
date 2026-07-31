@@ -44,16 +44,23 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html, body {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
 body {
   background-color: var(--bg-dark);
   color: #f1f5f9;
   font-family: var(--font-body);
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow-x: hidden;
-  padding: 40px 20px;
+  overflow: hidden;
+  padding: 20px;
   background-image: url("images/wall.jpg");
   background-size: cover;
   background-position: center;
@@ -968,7 +975,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 /* Short vertical viewports (Desktop / Laptop with smaller height) */
-@media (max-height: 870px) and (min-width: 481px) {
+@media (max-height: 940px) and (min-width: 481px) {
   body {
     height: 100vh;
     height: 100dvh;
@@ -1006,7 +1013,9 @@ input[type="range"]::-webkit-slider-thumb:hover {
     border-radius: 36px;
   }
 
-  .phone-screen, #notification-drawer, .modal {
+  .phone-screen,
+  #notification-drawer,
+  .modal {
     border-radius: 32px !important;
   }
 
@@ -1051,7 +1060,9 @@ input[type="range"]::-webkit-slider-thumb:hover {
     padding: 3px;
   }
 
-  .phone-screen, #notification-drawer, .modal {
+  .phone-screen,
+  #notification-drawer,
+  .modal {
     border-radius: 30px !important;
   }
 
@@ -1218,7 +1229,9 @@ input[type="range"]::-webkit-slider-thumb:hover {
     padding: 2px;
   }
 
-  .phone-screen, #notification-drawer, .modal {
+  .phone-screen,
+  #notification-drawer,
+  .modal {
     border-radius: 24px !important;
   }
 
@@ -1253,5 +1266,3 @@ input[type="range"]::-webkit-slider-thumb:hover {
     bottom: 74px;
   }
 }
-
-

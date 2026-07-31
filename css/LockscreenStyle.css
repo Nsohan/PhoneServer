@@ -4,11 +4,19 @@
   box-sizing: border-box;
 }
 
+html, body {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
 body {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   background-color: #f0f0f0;
   font-family: Arial, sans-serif;
   background-image: url("../images/wall.jpg");
@@ -24,7 +32,7 @@ body {
   border-radius: 55px;
   padding: 13px;
   position: relative;
-  box-shadow: 
+  box-shadow:
     0 30px 100px rgba(0, 0, 0, 0.8),
     inset 0 2px 4px rgba(255, 255, 255, 0.1),
     inset 0 -2px 4px rgba(0, 0, 0, 0.4);
@@ -114,6 +122,8 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 .imgLock {
@@ -121,14 +131,60 @@ body {
   width: 30px;
 }
 
-#phone-notch {
-  width: 22px;
-  height: 22px;
-  background-color: #000;
+#phone-notch,
+.dynamic-island-container {
   position: absolute;
-  top: 2%;
-  left: 4%;
-  border-radius: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 7px;
+  z-index: 100;
+}
+
+.dynamic-island {
+  width: 110px;
+  height: 30px;
+  background: #000000;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12px;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  cursor: grab;
+}
+
+.dynamic-island:active {
+  cursor: grabbing;
+}
+
+.camera-lens {
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle at 3px 3px, #1a1a2e, #050515);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 3px rgba(0, 240, 255, 0.3);
+}
+
+@media (max-width: 480px) {
+  #phone-notch,
+  .dynamic-island-container {
+    top: 5px;
+  }
+
+  .dynamic-island {
+    width: 95px;
+    height: 25px;
+    padding-right: 10px;
+  }
+
+  .camera-lens {
+    width: 8px;
+    height: 8px;
+  }
 }
 
 .login-Btn {
@@ -187,11 +243,12 @@ body {
 
 .loginContainer_mb {
   max-width: 300px;
-  margin: 50px auto;
+  margin: 75px auto 20px;
   padding: 10px;
 }
 
 .login-heading {
+  margin-top: 30px;
   margin-bottom: 20px;
 }
 
@@ -314,22 +371,31 @@ body {
 }
 
 .clock {
-  width: 300px;
-  padding: 20px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 10px 20px;
   color: #fff;
   border-radius: 20px;
   font-family: Arial, sans-serif;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .time {
   font-size: 60px;
   font-weight: bold;
   margin-bottom: 10px;
+  text-align: center;
+  width: 100%;
 }
 
 .date {
   font-size: 18px;
+  text-align: center;
+  width: 100%;
 }
 
 .login-heading {
@@ -716,7 +782,8 @@ body {
     border-radius: 36px;
   }
 
-  #phone-screen, #phone-frame {
+  #phone-screen,
+  #phone-frame {
     border-radius: 32px;
   }
 
@@ -729,7 +796,8 @@ body {
     font-size: 48px;
   }
 
-  .numpad-btn, .function-btn {
+  .numpad-btn,
+  .function-btn {
     width: 68px;
     height: 68px;
     font-size: 26px;
@@ -760,7 +828,8 @@ body {
     padding: 3px;
   }
 
-  #phone-screen, #phone-frame {
+  #phone-screen,
+  #phone-frame {
     border-radius: 30px;
   }
 
@@ -785,7 +854,8 @@ body {
     gap: 6px;
   }
 
-  .numpad-btn, .function-btn {
+  .numpad-btn,
+  .function-btn {
     width: 58px;
     height: 58px;
     font-size: 22px;
@@ -821,7 +891,8 @@ body {
     padding: 2px;
   }
 
-  #phone-screen, #phone-frame {
+  #phone-screen,
+  #phone-frame {
     border-radius: 24px;
   }
 
@@ -829,11 +900,10 @@ body {
     font-size: 34px;
   }
 
-  .numpad-btn, .function-btn {
+  .numpad-btn,
+  .function-btn {
     width: 50px;
     height: 50px;
     font-size: 18px;
   }
 }
-
-
