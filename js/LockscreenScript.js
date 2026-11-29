@@ -395,8 +395,29 @@ async function uploadFiles() {
 //receive file req
 let isReceivingFiles = false;
 
-const sendReceiveReq = (command) =>
-  fetch(window.getApiUrl(`/filereq?filereq=${encodeURIComponent(command)}`));
+const sendReceiveReq = (command, signal) =>
+  fetch(window.getApiUrl(`/filereq?filereq=${encodeURIComponent(command)}`), {
+    signal,
+  });
+
+const reportFileProgress = async ({ idx, total, recv, fsize, done, fname }) => {
+  const params = new URLSearchParams({
+    idx: String(idx),
+    total: String(total),
+    recv: String(recv),
+    fsize: String(fsize),
+    done: done ? "1" : "0",
+    fname: fname || "",
+  });
+  try {
+    const res = await fetch(window.getApiUrl(`/fileprogress?${params.toString()}`));
+    if (!res.ok) return false;
+    const data = await res.json().catch(() => null);
+    return Boolean(data && data.cancelled);
+  } catch {
+    return false;
+  }
+};
 
 const extractFilename = (contentDisposition, fallbackName) => {
   if (!contentDisposition) return fallbackName;
@@ -458,9 +479,11 @@ const receiveFiles = async () => {
   fileReqBtn.disabled = true;
 
   let fileCount = 0;
+  let cancelledByPhone = false;
 
   const downloadNextFile = async () => {
-    const response = await sendReceiveReq("sendFile");
+    const activeController = new AbortController();
+    const response = await sendReceiveReq("sendFile", activeController.signal);
 
     if (response.status !== 201 && response.status !== 200) {
       const serverMsg = (await response.text().catch(() => "")).trim();
@@ -473,13 +496,39 @@ const receiveFiles = async () => {
       `file_${fileCount}`
     );
 
+    const contentLength = response.headers.get("content-length");
+    const total = contentLength ? parseInt(contentLength, 10) : 0;
+    let received = 0;
+    let lastProgressSentAt = 0;
+    let progressInFlight = false;
+
+    const pushProgress = (forceDone = false) => {
+      if (progressInFlight && !forceDone) return Promise.resolve(false);
+      progressInFlight = true;
+      return reportFileProgress({
+        idx: fileCount,
+        total: response.status === 200 ? fileCount : fileCount + 1,
+        recv: received,
+        fsize: total > 0 ? total : received,
+        done: forceDone ? 1 : 0,
+        fname: filename,
+      })
+        .then((isCancelled) => {
+          if (isCancelled) {
+            cancelledByPhone = true;
+            activeController.abort();
+          }
+          return isCancelled;
+        })
+        .finally(() => {
+          progressInFlight = false;
+        });
+    };
+
     let blob;
     if (response.body && typeof response.body.getReader === "function") {
-      const contentLength = response.headers.get("content-length");
-      const total = contentLength ? parseInt(contentLength, 10) : 0;
       const reader = response.body.getReader();
       const chunks = [];
-      let received = 0;
 
       while (true) {
         const { done, value } = await reader.read();
@@ -487,6 +536,12 @@ const receiveFiles = async () => {
 
         chunks.push(value);
         received += value.length;
+
+        const now = Date.now();
+        if (now - lastProgressSentAt >= 450) {
+          lastProgressSentAt = now;
+          pushProgress(false);
+        }
 
         if (total > 0) {
           const percentage = Math.round((received / total) * 100);
@@ -504,15 +559,22 @@ const receiveFiles = async () => {
         }
       }
 
+      if (cancelledByPhone) {
+        throw new Error("Transfer cancelled on phone.");
+      }
       blob = new Blob(chunks);
     } else {
       statusMessage.textContent = `Downloading (#${fileCount}): ${filename}`;
       blob = await response.blob();
+      received = blob.size;
     }
 
-    triggerBlobDownload(blob, filename);
-
     if (response.status === 200) {
+      const wasCancelled = await pushProgress(true);
+      if (wasCancelled || cancelledByPhone) {
+        throw new Error("Transfer cancelled on phone.");
+      }
+      triggerBlobDownload(blob, filename);
       statusMessage.textContent =
         fileCount === 1
           ? `Downloaded: ${filename}`
@@ -521,7 +583,13 @@ const receiveFiles = async () => {
       return;
     }
 
-    // Status 201: prepare UI and request the next file in the batch.
+    triggerBlobDownload(blob, filename);
+
+    // Status 201: prepare UI, confirm not cancelled, and request the next file.
+    const wasCancelled = await pushProgress(false);
+    if (wasCancelled || cancelledByPhone) {
+      throw new Error("Transfer cancelled on phone.");
+    }
     fileReqBtn.style.background = "";
     fileReqBtn.style.color = "";
     if (fileReqContainer) fileReqContainer.style.background = "";
@@ -534,7 +602,10 @@ const receiveFiles = async () => {
     await downloadNextFile();
   } catch (error) {
     console.error("Error receiving file:", error);
-    statusMessage.textContent = error.message || "Download failed";
+    statusMessage.textContent =
+      cancelledByPhone || error.name === "AbortError"
+        ? "Transfer cancelled on phone."
+        : error.message || "Download failed";
     resetFileReqUI(fileReqBtn, fileReqContainer);
   }
 };
