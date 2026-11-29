@@ -403,12 +403,14 @@ const sendReceiveReq = (command, signal) =>
 const reportFileProgress = async ({ idx, total, recv, fsize, done, fname }) => {
   const params = new URLSearchParams({
     idx: String(idx),
-    total: String(total),
     recv: String(recv),
     fsize: String(fsize),
     done: done ? "1" : "0",
     fname: fname || "",
   });
+  if (total && total > 0) {
+    params.set("total", String(total));
+  }
   try {
     const res = await fetch(window.getApiUrl(`/fileprogress?${params.toString()}`));
     if (!res.ok) return false;
@@ -501,13 +503,17 @@ const receiveFiles = async () => {
     let received = 0;
     let lastProgressSentAt = 0;
     let progressInFlight = false;
+    let activeProgressPromise = null;
 
-    const pushProgress = (forceDone = false) => {
-      if (progressInFlight && !forceDone) return Promise.resolve(false);
+    const pushProgress = async (forceDone = false) => {
+      if (progressInFlight && !forceDone) return false;
+      if (forceDone && activeProgressPromise) {
+        await activeProgressPromise.catch(() => false);
+      }
       progressInFlight = true;
-      return reportFileProgress({
+      const reqPromise = reportFileProgress({
         idx: fileCount,
-        total: response.status === 200 ? fileCount : fileCount + 1,
+        total: forceDone ? fileCount : 0,
         recv: received,
         fsize: total > 0 ? total : received,
         done: forceDone ? 1 : 0,
@@ -522,7 +528,12 @@ const receiveFiles = async () => {
         })
         .finally(() => {
           progressInFlight = false;
+          if (activeProgressPromise === reqPromise) {
+            activeProgressPromise = null;
+          }
         });
+      activeProgressPromise = reqPromise;
+      return reqPromise;
     };
 
     let blob;
