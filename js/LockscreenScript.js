@@ -393,115 +393,148 @@ async function uploadFiles() {
 }
 
 //receive file req
+let isReceivingFiles = false;
+
 const sendReceiveReq = (command) =>
   fetch(window.getApiUrl(`/filereq?filereq=${encodeURIComponent(command)}`));
 
-const receiveFiles = () => {
-  // Display the status message
+const extractFilename = (contentDisposition, fallbackName) => {
+  if (!contentDisposition) return fallbackName;
+
+  const utf8Match = contentDisposition.match(/filename\*\s*=\s*UTF-8''([^;]+)/i);
+  if (utf8Match && utf8Match[1]) {
+    try {
+      return decodeURIComponent(utf8Match[1].trim().replace(/^["']|["']$/g, ""));
+    } catch {
+      return utf8Match[1].trim();
+    }
+  }
+
+  const quotedMatch = contentDisposition.match(/filename\s*=\s*"([^"]+)"/i);
+  if (quotedMatch && quotedMatch[1]) return quotedMatch[1].trim();
+
+  const unquotedMatch = contentDisposition.match(/filename\s*=\s*([^;\s]+)/i);
+  if (unquotedMatch && unquotedMatch[1]) return unquotedMatch[1].trim();
+
+  return fallbackName;
+};
+
+const triggerBlobDownload = (blob, filename) => {
+  const blobUrl = window.URL.createObjectURL(blob);
+  const tempLink = document.createElement("a");
+  tempLink.href = blobUrl;
+  tempLink.download = filename;
+  tempLink.style.display = "none";
+  document.body.appendChild(tempLink);
+  tempLink.click();
+  document.body.removeChild(tempLink);
+  // Keep URL valid briefly for the browser download manager, then free memory.
+  setTimeout(() => window.URL.revokeObjectURL(blobUrl), 10000);
+};
+
+const resetFileReqUI = (fileReqBtn, fileReqContainer) => {
+  fileReqBtn.disabled = false;
+  fileReqBtn.textContent = "File Request";
+  fileReqBtn.style.background = "";
+  fileReqBtn.style.color = "";
+  if (fileReqContainer) fileReqContainer.style.background = "";
+  isReceivingFiles = false;
+};
+
+const receiveFiles = async () => {
+  if (isReceivingFiles) return;
+
   const statusMessage = document.getElementById("statusMessage");
   const downloadLink = document.getElementById("downloadLink");
   const fileReqBtn = document.getElementById("fileReqBtn");
   const fileReqContainer = document.getElementById("fileReq");
 
-  if (!statusMessage || !downloadLink || !fileReqBtn) return;
+  if (!statusMessage || !fileReqBtn) return;
 
+  isReceivingFiles = true;
+  if (downloadLink) downloadLink.style.display = "none";
   statusMessage.style.display = "block";
-  statusMessage.textContent = "Request sent. Please wait";
+  statusMessage.textContent = "Waiting for phone confirmation...";
   fileReqBtn.disabled = true;
 
-  // Define a recursive function to handle downloading multiple files
-  const downloadNextFile = () => {
-    sendReceiveReq("sendFile")
-      .then(async (response) => {
-        if (response.status === 201 || response.status === 200) {
-          // Extract the filename from the Content-Disposition header
-          const contentDisposition = response.headers.get("Content-Disposition");
-          const filenameMatch = contentDisposition ? contentDisposition.match(/filename="(.+)"/) : null;
+  let fileCount = 0;
 
-          if (filenameMatch && filenameMatch[1]) {
-            const filename = filenameMatch[1];
-            
-            const contentLength = response.headers.get("content-length");
-            const total = contentLength ? parseInt(contentLength, 10) : 0;
-            const reader = response.body.getReader();
-            const chunks = [];
-            let received = 0;
+  const downloadNextFile = async () => {
+    const response = await sendReceiveReq("sendFile");
 
-            while (true) {
-              const { done, value } = await reader.read();
-              if (done) break;
+    if (response.status !== 201 && response.status !== 200) {
+      const serverMsg = (await response.text().catch(() => "")).trim();
+      throw new Error(serverMsg || `Unexpected response status: ${response.status}`);
+    }
 
-              chunks.push(value);
-              received += value.length;
+    fileCount += 1;
+    const filename = extractFilename(
+      response.headers.get("Content-Disposition"),
+      `file_${fileCount}`
+    );
 
-              if (total > 0) {
-                const percentage = Math.round((received / total) * 100);
-                statusMessage.textContent = `Downloading: ${filename}`;
-                fileReqBtn.textContent = `${percentage}% downloading`;
-                fileReqBtn.style.background = `linear-gradient(90deg, #FFC107 0%, #FFC107 ${percentage}%, #007AFF ${percentage}%, #007AFF 100%)`;
-                fileReqBtn.style.color = "#000";
-                if (fileReqContainer) {
-                  fileReqContainer.style.background = `linear-gradient(90deg, rgba(255, 193, 7, 0.3) 0%, rgba(255, 193, 7, 0.3) ${percentage}%, rgba(255, 255, 255, 0.05) ${percentage}%, rgba(255, 255, 255, 0.05) 100%)`;
-                }
-              } else {
-                const mbReceived = (received / 1024 / 1024).toFixed(1);
-                statusMessage.textContent = `Downloading: ${filename}`;
-                fileReqBtn.textContent = `${mbReceived}MB downloading`;
-              }
-            }
+    let blob;
+    if (response.body && typeof response.body.getReader === "function") {
+      const contentLength = response.headers.get("content-length");
+      const total = contentLength ? parseInt(contentLength, 10) : 0;
+      const reader = response.body.getReader();
+      const chunks = [];
+      let received = 0;
 
-            const blob = new Blob(chunks);
-            const blobUrl = window.URL.createObjectURL(blob);
-            downloadLink.href = blobUrl;
-            downloadLink.style.display = "block";
-            downloadLink.setAttribute("download", filename); // Set the download attribute
-            downloadLink.click(); // Trigger the click event to initiate download
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
 
-            if (response.status === 200) {
-              // All files have been downloaded, display a completion message
-              statusMessage.textContent = "All files downloaded successfully";
-              fileReqBtn.disabled = false;
-              fileReqBtn.textContent = "File Request";
-              fileReqBtn.style.background = "";
-              fileReqBtn.style.color = "";
-              if (fileReqContainer) fileReqContainer.style.background = "";
-            } else {
-              fileReqBtn.style.background = "";
-              if (fileReqContainer) fileReqContainer.style.background = "";
-              downloadNextFile();
-            }
-          } else {
-            // If the filename couldn't be extracted, display an error message
-            statusMessage.textContent = "Filename not found in the response";
-            fileReqBtn.disabled = false;
-            fileReqBtn.textContent = "File Request";
-            fileReqBtn.style.background = "";
-            fileReqBtn.style.color = "";
-            if (fileReqContainer) fileReqContainer.style.background = "";
-            throw new Error("Filename not found in the response");
+        chunks.push(value);
+        received += value.length;
+
+        if (total > 0) {
+          const percentage = Math.round((received / total) * 100);
+          statusMessage.textContent = `Downloading (#${fileCount}): ${filename}`;
+          fileReqBtn.textContent = `${percentage}% downloading`;
+          fileReqBtn.style.background = `linear-gradient(90deg, #FFC107 0%, #FFC107 ${percentage}%, #007AFF ${percentage}%, #007AFF 100%)`;
+          fileReqBtn.style.color = "#000";
+          if (fileReqContainer) {
+            fileReqContainer.style.background = `linear-gradient(90deg, rgba(255, 193, 7, 0.3) 0%, rgba(255, 193, 7, 0.3) ${percentage}%, rgba(255, 255, 255, 0.05) ${percentage}%, rgba(255, 255, 255, 0.05) 100%)`;
           }
         } else {
-          // If the status code is neither 201 nor 200, display an error message
-          statusMessage.textContent = "Unexpected response status: " + response.status;
-          fileReqBtn.disabled = false;
-          fileReqBtn.textContent = "File Request";
-          fileReqBtn.style.background = "";
-          fileReqBtn.style.color = "";
-          if (fileReqContainer) fileReqContainer.style.background = "";
-          throw new Error("Unexpected response: " + response.status);
+          const mbReceived = (received / 1024 / 1024).toFixed(1);
+          statusMessage.textContent = `Downloading (#${fileCount}): ${filename}`;
+          fileReqBtn.textContent = `${mbReceived}MB downloading`;
         }
-      })
-      .catch((error) => {
-        console.error("Error receiving file:", error);
-        statusMessage.textContent = "Download failed: " + error.message;
-        fileReqBtn.disabled = false;
-        fileReqBtn.textContent = "File Request";
-        fileReqBtn.style.background = "";
-        fileReqBtn.style.color = "";
-        if (fileReqContainer) fileReqContainer.style.background = "";
-      });
+      }
+
+      blob = new Blob(chunks);
+    } else {
+      statusMessage.textContent = `Downloading (#${fileCount}): ${filename}`;
+      blob = await response.blob();
+    }
+
+    triggerBlobDownload(blob, filename);
+
+    if (response.status === 200) {
+      statusMessage.textContent =
+        fileCount === 1
+          ? `Downloaded: ${filename}`
+          : `${fileCount} files downloaded successfully`;
+      resetFileReqUI(fileReqBtn, fileReqContainer);
+      return;
+    }
+
+    // Status 201: prepare UI and request the next file in the batch.
+    fileReqBtn.style.background = "";
+    fileReqBtn.style.color = "";
+    if (fileReqContainer) fileReqContainer.style.background = "";
+    statusMessage.textContent = `Preparing next file (#${fileCount + 1})...`;
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    await downloadNextFile();
   };
 
-  // Start downloading files
-  downloadNextFile();
+  try {
+    await downloadNextFile();
+  } catch (error) {
+    console.error("Error receiving file:", error);
+    statusMessage.textContent = error.message || "Download failed";
+    resetFileReqUI(fileReqBtn, fileReqContainer);
+  }
 };
